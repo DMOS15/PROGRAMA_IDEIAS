@@ -1258,3 +1258,654 @@ body {
     font-size: 10px;
   }
 }
+
+.app-header-tools {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.connection-status,
+.theme-toggle,
+.install-app {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid rgba(252, 249, 244, .22);
+  border-radius: 10px;
+  background: rgba(252, 249, 244, .08);
+  color: var(--flat-white);
+  font: 600 11px 'DM Sans', sans-serif;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.connection-status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--direction);
+  content: "";
+  transition: background-color .2s ease;
+}
+
+.connection-status.is-offline::before {
+  background: var(--ambition);
+}
+
+.theme-toggle,
+.install-app {
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.theme-toggle:hover,
+.install-app:hover {
+  border-color: var(--freedom);
+  background: rgba(252, 249, 244, .16);
+}
+
+.install-app:disabled {
+  cursor: default;
+  opacity: .7;
+}
+
+.admin-nav .app-header-tools {
+  margin-left: auto;
+}
+
+.admin-nav .connection-status,
+.admin-nav .theme-toggle,
+.admin-nav .install-app {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--focus);
+}
+
+.admin-nav .connection-status {
+  border-color: var(--line);
+}
+
+.admin-nav .connection-status.is-online::before {
+  background: var(--direction);
+}
+
+.admin-nav .connection-status.is-offline::before {
+  background: var(--ambition);
+}
+
+.admin-nav .theme-toggle:hover,
+.admin-nav .install-app:hover {
+  border-color: var(--freedom);
+  background: var(--crema);
+  color: var(--focus);
+}
+
+.offline-card > .app-header-tools {
+  grid-column: 1 / -1;
+}
+
+.offline-card .connection-status,
+.offline-card .theme-toggle,
+.offline-card .install-app {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.theme-toggle:focus-visible,
+.install-app:focus-visible,
+.offline-retry:focus-visible {
+  outline: 3px solid var(--freedom);
+  outline-offset: 2px;
+}
+
+.site-footer {
+  grid-template-columns: minmax(240px, 1.2fr) repeat(2, minmax(180px, 1fr));
+  grid-template-areas:
+    "brand sync totals"
+    "brand version totals";
+  gap: 14px 22px;
+}
+
+.site-footer::before {
+  width: auto;
+  height: auto;
+  min-height: 60px;
+  padding-left: 62px;
+  grid-area: brand;
+  border-radius: 0;
+  background-position: left center;
+  background-size: 48px 48px;
+  content: "Portal Programa de Ideias\A JDE Peet's\A Plataforma de Inovação Contínua\A Unidade Piumhi";
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.site-footer::after {
+  display: none;
+  content: none;
+}
+
+.site-footer > span:first-child {
+  grid-area: sync;
+}
+
+.site-footer > span:nth-child(2) {
+  grid-area: totals;
+  align-content: center;
+}
+
+.site-footer > span:last-child {
+  grid-area: version;
+}
+
+.install-dialog {
+  width: min(92vw, 440px);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.install-dialog::backdrop {
+  background: rgba(30, 30, 30, .58);
+}
+
+.install-dialog h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 600 22px 'Space Grotesk', sans-serif;
+}
+
+.install-dialog p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+body,
+.topbar,
+.site-footer,
+.search-box,
+.search-panel,
+.person-card,
+.idea-card,
+.idea-summary-card,
+.idea-detail,
+.recognition-card,
+.recognition-feature,
+.public-kpi,
+.public-chart,
+.executive-kpi,
+.dashboard-chart-card,
+.chart-card,
+.team-section,
+.admin-section,
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.admin-gate input,
+.team-table th,
+.team-table td {
+  transition: background-color .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #FCF9F4;
+  --muted: #D3BA91;
+  --line: #3F3A31;
+  --paper: #1E1E1E;
+  --white: #2A2A2A;
+  --mint: #333333;
+  --teal-dark: #FCF9F4;
+  --gray: #D3BA91;
+  --latte: #3F3A31;
+  --mocha: #D3BA91;
+  --doppio: #FCF9F4;
+  --crema: #333333;
+  --shadow: 0 18px 48px rgba(0, 0, 0, .35);
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, .24);
+}
+
+:root[data-theme="dark"] body {
+  background: #1E1E1E;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .topbar {
+  background: #2A5962;
+}
+
+:root[data-theme="dark"] .brand > span::after,
+:root[data-theme="dark"] .header-meta-item span,
+:root[data-theme="dark"] .connection-status,
+:root[data-theme="dark"] .theme-toggle,
+:root[data-theme="dark"] .install-app {
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .brand > span {
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .section-kicker,
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .back-link,
+:root[data-theme="dark"] .admin-nav a:not(.brand) {
+  color: #849FA4;
+}
+
+:root[data-theme="dark"] .search-icon,
+:root[data-theme="dark"] .idea-number,
+:root[data-theme="dark"] .person-card-footer strong,
+:root[data-theme="dark"] .leader-value,
+:root[data-theme="dark"] .top-list-row b,
+:root[data-theme="dark"] .idea-subcategory-field strong,
+:root[data-theme="dark"] .recognition-subcategory,
+:root[data-theme="dark"] .timeline-step.done {
+  color: #849FA4;
+}
+
+:root[data-theme="dark"] .outline-button {
+  border-color: #849FA4;
+  background: #2A2A2A;
+  color: #849FA4;
+}
+
+:root[data-theme="dark"] .timeline-step.done .timeline-dot {
+  background: #849FA4;
+  box-shadow: 0 0 0 1px #849FA4;
+}
+
+:root[data-theme="dark"] .admin-nav .connection-status,
+:root[data-theme="dark"] .admin-nav .theme-toggle,
+:root[data-theme="dark"] .admin-nav .install-app,
+:root[data-theme="dark"] .offline-card .connection-status,
+:root[data-theme="dark"] .offline-card .theme-toggle,
+:root[data-theme="dark"] .offline-card .install-app {
+  border-color: #3F3A31;
+  background: #333333;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .site-footer {
+  border-top-color: #CC902D;
+  background: #1E1E1E;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .site-footer > span {
+  border-color: rgba(211, 186, 145, .24);
+  color: #D3BA91;
+}
+
+:root[data-theme="dark"] .site-footer strong {
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .site-footer > span:nth-child(2) strong {
+  color: #CC902D;
+}
+
+:root[data-theme="dark"] .people-hero {
+  border-color: #3F3A31;
+  background: linear-gradient(115deg, #2A2A2A, #333333);
+}
+
+:root[data-theme="dark"] .search-box,
+:root[data-theme="dark"] .search-panel,
+:root[data-theme="dark"] .result-item,
+:root[data-theme="dark"] .person-card,
+:root[data-theme="dark"] .idea-card,
+:root[data-theme="dark"] .idea-summary-card,
+:root[data-theme="dark"] .idea-detail,
+:root[data-theme="dark"] .recognition-card,
+:root[data-theme="dark"] .recognition-feature,
+:root[data-theme="dark"] .public-kpi,
+:root[data-theme="dark"] .public-chart,
+:root[data-theme="dark"] .executive-kpi,
+:root[data-theme="dark"] .dashboard-chart-card,
+:root[data-theme="dark"] .chart-card,
+:root[data-theme="dark"] .team-section,
+:root[data-theme="dark"] .admin-section,
+:root[data-theme="dark"] .idea-filters,
+:root[data-theme="dark"] .coordinator-filters,
+:root[data-theme="dark"] .slicer-menu,
+:root[data-theme="dark"] .coordinator-idea-panel,
+:root[data-theme="dark"] .empty-search {
+  border-color: #3F3A31;
+  background-color: #2A2A2A;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .search-box input,
+:root[data-theme="dark"] .idea-filters select,
+:root[data-theme="dark"] .idea-filters input,
+:root[data-theme="dark"] .coordinator-filters select,
+:root[data-theme="dark"] .team-header-tools select,
+:root[data-theme="dark"] .slicer-search,
+:root[data-theme="dark"] .admin-form input,
+:root[data-theme="dark"] .admin-form select,
+:root[data-theme="dark"] .admin-form textarea,
+:root[data-theme="dark"] .admin-gate input {
+  border-color: #3F3A31;
+  background-color: #333333;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .team-table-wrapper {
+  border-color: #3F3A31 !important;
+  background: #2A2A2A !important;
+}
+
+:root[data-theme="dark"] .team-table th,
+:root[data-theme="dark"] .admin-table th {
+  background: #333333 !important;
+  color: #D3BA91 !important;
+}
+
+:root[data-theme="dark"] .team-table tbody tr,
+:root[data-theme="dark"] .admin-table tbody tr {
+  background: #2A2A2A;
+}
+
+:root[data-theme="dark"] .team-table tbody tr:nth-child(even),
+:root[data-theme="dark"] .admin-table tbody tr:nth-child(even) {
+  background: #333333;
+}
+
+:root[data-theme="dark"] .team-table tbody tr:hover,
+:root[data-theme="dark"] .team-table tbody tr:focus-visible {
+  background: rgba(132, 159, 164, .14) !important;
+}
+
+:root[data-theme="dark"] .recognition-feature:first-child {
+  border-color: rgba(204, 144, 45, .55);
+  background: linear-gradient(125deg, #2A2A2A, #333333);
+}
+
+:root[data-theme="dark"] .recognition-photo {
+  background: #333333;
+}
+
+:root[data-theme="dark"] .recognition-feature::after {
+  background: #333333;
+  color: #D3BA91;
+}
+
+:root[data-theme="dark"] .recognition-feature:first-child::after {
+  background: #CC902D;
+  color: #1E1E1E;
+}
+
+:root[data-theme="dark"] .status-em-andamento {
+  background: #333333;
+  color: #CC902D;
+}
+
+:root[data-theme="dark"] .status-resolvido,
+:root[data-theme="dark"] .status-fechado {
+  background: rgba(107, 124, 67, .22);
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .status-cancelado {
+  background: rgba(160, 72, 48, .2);
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .status-rascunho {
+  background: #333333;
+  color: #849FA4;
+}
+
+:root[data-theme="dark"] .cancel-note {
+  border-left-color: #A04830;
+  background: #2A2A2A;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .timeline-dot {
+  border-color: #2A2A2A;
+}
+
+:root[data-theme="dark"] .team-status-btn,
+:root[data-theme="dark"] .filter-slicer summary,
+:root[data-theme="dark"] .panel-close {
+  border-color: #3F3A31;
+  background: #2A2A2A;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .team-status-btn.active {
+  border-color: #2A5962 !important;
+  background: rgba(42, 89, 98, .36) !important;
+  color: #FCF9F4 !important;
+}
+
+:root[data-theme="dark"] .admin-nav .brand,
+:root[data-theme="dark"] .admin-nav .brand strong {
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .admin-gate h1,
+:root[data-theme="dark"] .admin-panel h1,
+:root[data-theme="dark"] .admin-section h2,
+:root[data-theme="dark"] .recognition-section-heading h2,
+:root[data-theme="dark"] .dashboard-header h1,
+:root[data-theme="dark"] .dashboard-chart-card h2 {
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .admin-page,
+:root[data-theme="dark"] .admin-section p,
+:root[data-theme="dark"] .admin-gate p,
+:root[data-theme="dark"] .admin-panel > p {
+  color: #D3BA91;
+}
+
+:root[data-theme="dark"] .upload-box {
+  border-color: #8C7454;
+  background: #333333;
+}
+
+:root[data-theme="dark"] .admin-table td {
+  border-bottom-color: #3F3A31;
+  color: #FCF9F4;
+}
+
+:root[data-theme="dark"] .bar-track,
+:root[data-theme="dark"] .mini-bar-track {
+  background: #333333;
+}
+
+:root[data-theme="dark"] .bar-fill,
+:root[data-theme="dark"] .mini-bar-fill {
+  background: #849FA4;
+}
+
+:root[data-theme="dark"] .empty-search {
+  border-color: #8C7454;
+}
+
+:root[data-theme="dark"] .offline-card {
+  border-color: #3F3A31;
+  background: #2A2A2A;
+}
+
+@media (min-width: 761px) and (max-width: 1450px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(272px, 1fr) auto minmax(130px, 1fr);
+    grid-template-areas:
+      "brand nav admin"
+      "meta meta meta";
+    gap: 10px 10px;
+    padding: 14px clamp(20px, 3vw, 42px);
+  }
+
+  .brand {
+    min-width: 0;
+    grid-area: brand;
+  }
+
+  .topnav {
+    grid-area: nav;
+    flex: none;
+    gap: 12px;
+  }
+
+  .header-meta {
+    display: flex;
+    grid-area: meta;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .admin-link {
+    grid-area: admin;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .topbar {
+    grid-template-columns: minmax(200px, 1fr) auto auto;
+    grid-template-areas:
+      "brand nav admin"
+      "meta meta meta";
+    column-gap: 8px;
+  }
+
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .brand > span::after {
+    font-size: 8px;
+  }
+
+  .topnav {
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .admin-link {
+    padding: 8px;
+    font-size: 10px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1180px) {
+  .site-footer {
+    grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(160px, 1fr));
+    grid-template-areas:
+      "brand sync totals"
+      "brand version totals";
+    gap: 12px 14px;
+  }
+
+  .site-footer > span:last-child {
+    grid-area: version;
+    padding: 0 0 0 14px;
+    border-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    grid-template-areas:
+      "brand admin"
+      "nav nav"
+      "meta meta";
+  }
+
+  .header-meta {
+    align-items: flex-start;
+  }
+
+  .app-header-tools {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .admin-nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .admin-nav .app-header-tools {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "sync"
+      "totals"
+      "version";
+    gap: 10px;
+  }
+
+  .site-footer::before {
+    min-height: 56px;
+    padding-left: 56px;
+    background-size: 44px 44px;
+  }
+
+  .site-footer > span:nth-child(2) {
+    grid-row: auto;
+  }
+
+  .install-dialog {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-header-tools {
+    gap: 5px;
+  }
+
+  .connection-status,
+  .theme-toggle,
+  .install-app {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .topbar,
+  .site-footer,
+  .connection-status,
+  .theme-toggle,
+  .install-app {
+    transition-duration: .01ms;
+  }
+}

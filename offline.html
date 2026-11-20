@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2A5962">
+  <meta name="application-name" content="Programa de Ideias">
+  <meta name="apple-mobile-web-app-title" content="JDE Ideas">
+  <meta name="description" content="Portal Programa de Ideias JDE Peet's">
+  <meta property="og:title" content="Programa de Ideias | JDE Peet's">
+  <meta property="og:description" content="Plataforma de Inovação Contínua da JDE Peet's.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/DMOS15/PROGRAMA_IDEIAS/main/og-image.png">
+  <title>Sem conexão | Programa de Ideias</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="alternate icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme-overrides.css">
+  <script src="app-enhancements.js" defer></script>
+  <style>
+    .offline-shell{display:grid;min-height:100vh;place-items:center;padding:24px}
+    .offline-card{display:grid;width:min(100%,760px);grid-template-columns:minmax(0,1fr) minmax(180px,.7fr);align-items:center;gap:28px;padding:clamp(24px,5vw,52px);border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:var(--shadow)}
+    .offline-card h1{margin:10px 0 12px;font:600 clamp(30px,5vw,44px)/1.08 'Space Grotesk',sans-serif;color:var(--ink)}
+    .offline-card p{max-width:430px;color:var(--muted);line-height:1.6}
+    .offline-illustration{width:100%;max-width:240px;justify-self:center}
+    .offline-retry{min-height:44px;margin-top:12px;padding:0 18px;border:0;border-radius:9px;background:var(--focus);color:var(--flat-white);font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+    .offline-retry:hover{background:var(--doppio)}
+    @media(max-width:620px){.offline-card{grid-template-columns:1fr;text-align:center}.offline-card p{margin-right:auto;margin-left:auto}.offline-illustration{grid-row:1;width:min(55%,190px)}}
+  </style>
+</head>
+<body>
+  <main class="offline-shell">
+    <section class="offline-card" aria-labelledby="offline-title">
+      <div>
+        <span class="section-kicker">PROGRAMA DE IDEIAS · JDE PEET'S</span>
+        <h1 id="offline-title">Sem conexão com a internet</h1>
+        <p>Não foi possível atualizar os dados do portal. Verifique sua conexão e tente novamente.</p>
+        <button class="offline-retry" type="button">Tentar novamente</button>
+      </div>
+      <svg class="offline-illustration" viewBox="0 0 240 200" role="img" aria-label="Ilustração de uma lâmpada sem conexão">
+        <path d="M75 132c-11-11-17-25-17-41 0-35 28-63 63-63s63 28 63 63c0 16-6 30-17 41-7 7-11 13-12 22h-68c-1-9-5-15-12-22Z" fill="#F7EEDC" stroke="#2A5962" stroke-width="6"/>
+        <path d="M91 154h60m-53 13h46m-37 13h28" stroke="#8C7454" stroke-width="6" stroke-linecap="round"/>
+        <path d="m93 91 19-19 15 15 27-27m-13 0h13v13" stroke="#CC902D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 92h21m148 0h21" stroke="#849FA4" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 9"/>
+        <circle cx="23" cy="92" r="8" fill="#A04830"/>
+        <circle cx="217" cy="92" r="8" fill="#6B7C43"/>
+      </svg>
+    </section>
+  </main>
+</body>
+</html>
