@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jde-ideas-shell-v2';
+const CACHE_NAME = 'jde-ideas-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const APP_SHELL = [
   './admin.html',
   './styles.css',
   './jde.css',
+  './kdp-logo-branco.png',
+  './kdp-logo.png',
   './theme-overrides.css',
   './coordinator-dashboard.css',
   './portal-pages.js',

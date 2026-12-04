@@ -12,7 +12,7 @@ body{background:var(--j-bg);color:var(--j-text)}
 .jnav-link{color:var(--j-white);text-decoration:none;font-weight:600;font-size:14px;padding:9px 13px;border-radius:99px;transition:background .15s}
 .jnav-link:hover{background:rgba(252,249,244,.14)}.jnav-link.active{background:var(--j-white);color:var(--j-focus)}
 .jside{display:flex;align-items:center;gap:12px}
-.jjde{display:flex;background:#fff;padding:6px 10px;border-radius:8px}.jjde img{height:46px;width:auto;object-fit:contain;display:block}
+.jjde{display:flex;align-items:center;padding:0}.jjde img{height:30px;width:auto;display:block}
 .jbar .app-header-tools{display:flex;align-items:center;gap:8px}
 .jbar .connection-status,.jbar .theme-toggle,.jbar .install-app{color:var(--j-white);font-size:12px}
 .jbar .theme-toggle,.jbar .install-app{background:transparent;border:1px solid rgba(252,249,244,.4);border-radius:99px;padding:6px 11px}
@@ -60,4 +60,30 @@ body{background:var(--j-bg);color:var(--j-text)}
   .jhero{grid-template-columns:1fr;gap:20px}.jhero-logo{order:-1;max-width:110px;justify-self:start}.jnumbers{grid-template-columns:1fr 1fr}.jsplit,.jfilters{grid-template-columns:1fr}.jsplit{gap:40px}
   .jpath{grid-template-columns:1fr}.jpath::before{display:none}.jpath button{grid-template-columns:auto 1fr auto;justify-items:start;align-items:center;border-color:var(--j-line)}}
 @media(prefers-reduced-motion:reduce){.jhero-logo,.jtheme i{animation:none}}
-.jfooter-jde{width:110px;height:auto}
+.jfooter-jde{height:38px;width:auto}
+
+/* Polimento geral */
+h1,h2,h3,.person-card h2,.person-header h1,.recognition-card h3,.recognition-section-heading h2,.ideas-heading h2,.idea-detail h2,.idea-summary-card h3,.admin-gate h1,.admin-panel h1,.admin-section h2,.dashboard-header h1,.access-gate h1,.page-heading h1,.avatar,.leader-value,.person-card-footer strong,.kpi strong,.executive-kpi strong{font-family:'Space Grotesk','DM Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.person-card h2,.person-header h1{letter-spacing:-.01em}
+.back-link{display:inline-block;margin-top:28px}
+.idea-detail-description p{color:var(--j-text);line-height:1.65;max-width:80ch}
+.idea-summary-card h3,.idea-detail h2{font-weight:600}
+.person-card p,.person-header p{line-height:1.5}
+/* Administração e demais telas com topo próprio */
+.admin-nav .brand{color:#3F3A31}
+.admin-nav .brand strong{color:#2A5962}
+.admin-nav .brand span{color:#3F3A31}
+:root[data-theme="dark"] .admin-nav .brand,:root[data-theme="dark"] .admin-nav .brand span,:root[data-theme="dark"] .admin-nav .brand strong{color:#FCF9F4}
+.admin-nav .brand-logo{width:44px;height:44px}
+
+.admin-nav .brand > span{color:#3F3A31 !important}
+.admin-nav .brand > span::after{display:none !important}
+:root[data-theme="dark"] .admin-nav .brand > span{color:#FCF9F4 !important}
+/* Cabeçalho mais enxuto */
+.jbar{gap:10px 20px}
+.jnav{flex-wrap:nowrap;gap:2px}
+.jnav-link{padding:9px 11px;white-space:nowrap}
+.jjde img{height:26px}
+@media(max-width:1500px){.jbar .install-app{display:none}}
+@media(max-width:1180px){.jbar{flex-wrap:wrap}}
+.admin-gate h1,.admin-panel h1,.admin-section h2{font-family:'Space Grotesk','DM Sans',system-ui,Arial,sans-serif !important}
