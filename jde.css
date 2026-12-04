@@ -12,7 +12,7 @@ body{background:var(--j-bg);color:var(--j-text)}
 .jnav-link{color:var(--j-white);text-decoration:none;font-weight:600;font-size:14px;padding:9px 13px;border-radius:99px;transition:background .15s}
 .jnav-link:hover{background:rgba(252,249,244,.14)}.jnav-link.active{background:var(--j-white);color:var(--j-focus)}
 .jside{display:flex;align-items:center;gap:12px}
-.jjde{display:flex;background:#fff;padding:6px 10px;border-radius:8px}.jjde img{height:34px;max-width:150px;object-fit:contain}
+.jjde{display:flex;background:#fff;padding:6px 10px;border-radius:8px}.jjde img{height:46px;width:auto;object-fit:contain;display:block}
 .jbar .app-header-tools{display:flex;align-items:center;gap:8px}
 .jbar .connection-status,.jbar .theme-toggle,.jbar .install-app{color:var(--j-white);font-size:12px}
 .jbar .theme-toggle,.jbar .install-app{background:transparent;border:1px solid rgba(252,249,244,.4);border-radius:99px;padding:6px 11px}
