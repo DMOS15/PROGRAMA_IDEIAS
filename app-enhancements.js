@@ -89,7 +89,7 @@
   }
 
   function addHeaderTools() {
-    const header = document.querySelector('.topbar') || document.querySelector('.admin-nav') || document.querySelector('.offline-card');
+    const header = document.querySelector('.jbar') || document.querySelector('.admin-nav') || document.querySelector('.offline-card');
     if (!header || header.querySelector('.app-header-tools')) return;
 
     const tools = document.createElement('div');
@@ -118,7 +118,7 @@
     installButton.addEventListener('click', installApplication);
 
     tools.append(connection, themeButton, installButton);
-    const metadata = header.querySelector('.header-meta');
+    const metadata = header.querySelector('.jtools');
     if (metadata) {
       metadata.append(tools);
     } else {

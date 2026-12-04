@@ -116,10 +116,10 @@ async function getPageData() {
 window.addEventListener('storage', (event) => {
   if (event.key === 'programaIdeiasData') location.reload();
 });
-function pageHeader(active) { const updatedAt = pageState.metadata.updatedAt ? new Date(pageState.metadata.updatedAt) : null; const update = updatedAt && !Number.isNaN(updatedAt.getTime()) ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }).format(updatedAt) : 'Não informada'; const version = pageState.metadata.version || 'Não informada'; return `<header class="topbar"><a class="brand" href="colaboradores.html" aria-label="Programa de Ideias JDE Peet's"><img class="brand-logo" src="logo.svg" alt=""><span>JDE Peet's<br><strong>Programa de Ideias</strong></span></a><nav class="topnav" aria-label="Navegação principal"><a class="nav-link ${active === 'people' ? 'active' : ''}" href="colaboradores.html">Colaboradores</a><a class="nav-link ${active === 'recognition' ? 'active' : ''}" href="reconhecimento.html">Reconhecimento</a><a class="nav-link ${active === 'coordinators' ? 'active' : ''}" href="coordenadores.html">Líderes</a></nav><div class="header-meta" aria-label="Informações do portal"><div class="header-meta-item"><span>Sincronização</span><strong>${pageEsc(update)}</strong></div><div class="header-meta-item"><span>Versão do portal</span><strong>${pageEsc(version)}</strong></div></div><a class="admin-link ${active === 'admin' ? 'active' : ''}" href="admin.html"><span class="lock-icon">▣</span> Administração</a></header>`; }
-function pageFooter() { const updatedAt = pageState.metadata.updatedAt ? new Date(pageState.metadata.updatedAt) : null; const update = updatedAt && !Number.isNaN(updatedAt.getTime()) ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }).format(updatedAt) : 'Não informado'; const version = pageState.metadata.version || 'Não informada'; return `<footer class="site-footer"><span><span class="footer-dot"></span> Última atualização: <strong>${pageEsc(update)}</strong></span><span><strong>${pageState.ideas.length}</strong> ideias carregadas · <strong>${pageState.people.length}</strong> colaboradores ativos</span><span>Versão da carga: <strong>${pageEsc(version)}</strong></span></footer>`; }
+function pageHeader(active) { const link = (key, href, label) => `<a class="jnav-link ${active === key ? 'active' : ''}" href="${href}" ${active === key ? 'aria-current="page"' : ''}>${label}</a>`; return `<a class="jskip" href="#conteudo">Pular para o conteúdo</a><header class="jbar"><a class="jbrand" href="index.html" aria-label="Programa de Ideias JDE Peet's, página inicial"><img class="jbrand-idea" src="logo.svg" alt=""><span><strong>Programa de Ideias</strong><small>JDE Peet's, unidade Piumhi</small></span></a><nav class="jnav" aria-label="Navegação principal">${link('home', 'index.html', 'Início')}${link('people', 'colaboradores.html', 'Colaboradores')}${link('recognition', 'reconhecimento.html', 'Reconhecimento')}${link('coordinators', 'coordenadores.html', 'Líderes')}${link('admin', 'admin.html', 'Administração')}</nav><div class="jside"><div class="jtools"></div><span class="jjde"><img src="jde-logo.png" alt="JDE Peet's" onerror="this.parentElement.remove()"></span></div></header>`; }
+function pageFooter() { const updatedAt = pageState.metadata.updatedAt ? new Date(pageState.metadata.updatedAt) : null; const update = updatedAt && !Number.isNaN(updatedAt.getTime()) ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }).format(updatedAt) : 'não informada'; const version = pageState.metadata.version || 'não informada'; return `<footer class="jfooter"><div class="jfooter-brand"><img src="logo.svg" alt=""><span><strong>Programa de Ideias</strong>JDE Peet's, unidade Piumhi</span></div><p>Base atualizada em ${pageEsc(update)}. ${pageState.ideas.length} ideias e ${pageState.people.length} colaboradores ativos. Versão ${pageEsc(version)}.</p><img class="jfooter-jde" src="jde-peets.png" alt="JDE Peet's, uma empresa Keurig Dr Pepper"></footer>`; }
 function pageLayout(content, active) {
-  document.body.innerHTML = `${pageHeader(active)}<main class="site-main page-main">${content}</main>${pageFooter()}`;
+  document.body.innerHTML = `${pageHeader(active)}<main id="conteudo" class="site-main page-main">${content}</main>${pageFooter()}`;
   if (active !== 'recognition') return;
   const recognitions = [...(pageState.portalData.reconhecidas?.trimestre || []), ...(pageState.portalData.reconhecidas?.semestre || [])];
   document.querySelectorAll('.recognition-feature').forEach((card) => {
@@ -135,7 +135,7 @@ function pageLayout(content, active) {
   const ranking = [...document.querySelectorAll('.recognition-card')].find((card) => card.querySelector('h3')?.textContent === 'Onde as ideias nascem');
   if (ranking) {
     const subcategories = Object.entries(countBy(pageState.ideas, 'subcategoria')).sort((left, right) => right[1] - left[1]).slice(0, 5);
-    ranking.innerHTML = `<span class="section-kicker">TOP SUBCATEGORIAS</span><h3>Classificações mais frequentes</h3>${subcategories.map(([name, count], index) => `<div class="leader"><span class="leader-rank">${index + 1}.</span><span class="leader-name">${pageEsc(name)}</span><span class="leader-value">${count}</span></div>`).join('') || '<div class="empty-search">Sem subcategorias registradas.</div>'}`;
+    ranking.innerHTML = `<span class="section-kicker">TOP SUBCATEGORIAS</span><h3>Classificações mais frequentes</h3>${subcategories.map(([name, count], index) => `<div class="leader"><span class="leader-rank">${index + 1}.</span><span class="leader-name">${pageEsc(SUBCATEGORY_LABELS[name] || name)}</span><span class="leader-value">${count}</span></div>`).join('') || '<div class="empty-search">Sem subcategorias registradas.</div>'}`;
   }
 }
 function relativeUpdated(value) { const date = pageDateValue(value); if (!date) return 'Atualização não informada'; const days = Math.max(0, Math.floor((Date.now() - date) / 86400000)); return days === 0 ? 'Atualizado hoje' : days === 1 ? 'Atualizado há 1 dia' : `Atualizado há ${days} dias`; }
@@ -143,18 +143,70 @@ function ideaSummaryCard(idea, personName) { return `<a class="idea-summary-card
 function ideaDetail(idea, personName) { return `<a class="back-link" href="colaboradores.html?person=${encodeURIComponent(personName)}">← Voltar para as ideias de ${pageEsc(personName.split(' ')[0])}</a><article class="idea-detail"><div class="idea-detail-heading"><div><span class="idea-number">${pageEsc(idea.numero)}</span><h2>${pageEsc(idea.descricaoCurta || 'Ideia sem título')}</h2></div><span class="status-pill ${pageStatusClass(idea.status)}">${pageEsc(idea.status)}</span></div><section class="idea-detail-description"><span class="field-label">Descrição</span><p>${pageEsc(idea.descricao || idea.descricaoDuvida || 'Não informado')}</p></section><div class="idea-detail-fields"><div class="idea-subcategory-field"><span class="field-label">Subcategoria</span><strong>${pageEsc(idea.subcategoria || 'Não informado')}</strong></div><div><span class="field-label">Categoria</span><strong>${pageEsc(idea.categoria || 'Não informado')}</strong></div><div><span class="field-label">Área de trabalho</span><strong>${pageEsc(idea.areaTrabalho || idea.grupo || 'Não informado')}</strong></div><div><span class="field-label">Criada</span><strong>${pageDate(idea.criada)}</strong></div><div><span class="field-label">Atualizada</span><strong>${pageDate(idea.atualizado)}</strong></div><div><span class="field-label">Atribuído a</span><strong>${pageEsc(idea.atribuidoA || 'Não informado')}</strong></div><div><span class="field-label">Grupo de atribuição</span><strong>${pageEsc(idea.grupoAtribuicao || 'Não informado')}</strong></div><div><span class="field-label">Status final</span><strong>${pageEsc(idea.status)}</strong></div></div>${idea.status === 'Cancelado' ? `<div class="cancel-note"><strong>Motivo do cancelamento:</strong> ${pageEsc(idea.motivoCancelamento || idea.descricaoCancelamento || idea.descricaoCurta || 'Não informado')}<br><span>Atualizado em ${pageDate(idea.atualizado)}</span></div>` : ''}</article>`; }
 function countBy(items, key) { return items.reduce((acc, item) => { const value = item[key] || 'Não informado'; acc[value] = (acc[value] || 0) + 1; return acc; }, {}); }
 
+const SUBCATEGORY_LABELS = { 'Organisation of work': 'Organização do trabalho', 'Safety - Health': 'Segurança e saúde', 'Cost (GE, rework)': 'Custo e retrabalho', 'Product': 'Produto', 'Yeld': 'Rendimento' };
+const IDEA_STAGES = [
+  { status: 'Rascunho', title: 'Rascunho', text: 'A ideia foi anotada, mas ainda está sendo preparada.' },
+  { status: 'Em andamento', title: 'Em andamento', text: 'A ideia está sendo avaliada ou colocada em prática.' },
+  { status: 'Resolvido', title: 'Resolvida', text: 'A melhoria proposta foi atendida.' },
+  { status: 'Fechado', title: 'Fechada', text: 'O ciclo terminou e o registro foi encerrado.' }
+];
+function personResultLink(person) { return `<a href="colaboradores.html?person=${encodeURIComponent(person.nome)}"><span>${pageEsc(person.nome)}<small>${pageEsc(person.area)}</small></span><b>${person.ideas.length} ${person.ideas.length === 1 ? 'ideia' : 'ideias'}</b></a>`; }
+function animateNumbers() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  page$all('[data-count]').forEach((element) => {
+    const target = Number(element.dataset.count);
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min(Math.max((now - start) / 900, 0), 1);
+      element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    element.textContent = '0';
+    requestAnimationFrame(step);
+    setTimeout(() => { element.textContent = target; }, 1100);
+  });
+}
+async function renderHomePage() {
+  await getPageData();
+  const total = pageState.ideas.length;
+  const byStatus = (status) => pageState.ideas.filter((idea) => pageNormalize(idea.status) === pageNormalize(status)).length;
+  const done = byStatus('Resolvido') + byStatus('Fechado');
+  const participants = pageState.people.filter((person) => person.ideas.length).length;
+  const themes = Object.entries(countBy(pageState.ideas.filter((idea) => String(idea.subcategoria || '').trim()), 'subcategoria')).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const max = themes.length ? themes[0][1] : 1;
+  pageLayout(`<section class="jhero"><div class="jhero-copy"><h1>Quem faz o trabalho sabe como melhorá-lo.</h1><p>O Programa de Ideias reúne as sugestões de melhoria de quem vive a fábrica da JDE Peet's em Piumhi: segurança, qualidade, processos, custos e o dia a dia de cada área. Aqui você vê o que foi proposto e em que ponto cada ideia está.</p><div class="jfind"><label for="home-search">Procure seu nome para ver suas ideias</label><input id="home-search" type="search" placeholder="Digite pelo menos 2 letras" autocomplete="off"><div id="home-results" class="jfind-results" aria-live="polite"></div></div></div><img class="jhero-logo" src="logo.svg" alt="Logo do Programa de Ideias: uma lâmpada com um gráfico em alta"></section>
+  <section class="jnumbers" aria-label="Números do programa"><div><strong data-count="${total}">${total}</strong><span>ideias registradas</span></div><div><strong data-count="${done}">${done}</strong><span>resolvidas ou fechadas</span></div><div><strong data-count="${byStatus('Em andamento')}">${byStatus('Em andamento')}</strong><span>em andamento agora</span></div><div><strong data-count="${participants}">${participants}</strong><span>colaboradores ativos com ideias</span></div></section>
+  <section class="jblock"><h2>O caminho de uma ideia</h2><p class="jlead">Toque em uma etapa para entender o que ela significa e quantas ideias estão nela.</p><div class="jpath" role="group" aria-label="Etapas de uma ideia">${IDEA_STAGES.map((stage, index) => `<button type="button" data-stage="${index}" aria-pressed="${index === 1}"><i>${index + 1}</i><span>${stage.title}</span><strong>${byStatus(stage.status)}</strong></button>`).join('')}</div><p id="stage-text" class="jstage-text" aria-live="polite">${IDEA_STAGES[1].text}</p><p class="jnote">Nem toda ideia segue até o fim: ${byStatus('Cancelado')} foram canceladas. O motivo, quando registrado, aparece nos detalhes da ideia.</p></section>
+  <section class="jblock jsplit"><div><h2>Sobre o que são as ideias</h2><p class="jlead">Os cinco temas mais frequentes.</p>${themes.map(([name, count]) => `<div class="jtheme"><span>${pageEsc(SUBCATEGORY_LABELS[name] || name)}</span><b>${count}</b><div><i style="width:${count / max * 100}%"></i></div></div>`).join('') || '<p>Sem temas registrados.</p>'}</div><div><h2>O que você quer fazer?</h2><div class="jdoors"><a href="colaboradores.html"><strong>Acompanhar ideias</strong><span>Busque por nome ou por área e abra os detalhes.</span></a><a href="reconhecimento.html"><strong>Ver os destaques</strong><span>Ideias premiadas e quem mais contribui.</span></a><a href="coordenadores.html"><strong>Acompanhar meu time</strong><span>Painel de indicadores para líderes, com PIN.</span></a></div></div></section>`, 'home');
+  const input = page$('#home-search');
+  input.addEventListener('input', () => {
+    const term = normalizedPersonName(input.value);
+    const results = page$('#home-results');
+    if (term.length < 2) { results.innerHTML = ''; return; }
+    const found = pageState.people.filter((person) => normalizedPersonName(person.nome).includes(term));
+    results.innerHTML = found.length ? found.slice(0, 6).map(personResultLink).join('') + (found.length > 6 ? `<p>Mais ${found.length - 6} nomes. Continue digitando.</p>` : '') : '<p>Nenhum nome encontrado. Confira a grafia ou tente só o primeiro nome.</p>';
+  });
+  page$all('[data-stage]').forEach((button) => button.addEventListener('click', () => {
+    page$all('[data-stage]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    page$('#stage-text').textContent = IDEA_STAGES[Number(button.dataset.stage)].text;
+  }));
+  animateNumbers();
+}
+
 async function renderPeople() {
   await getPageData();
-  pageLayout(`<section class="people-hero"><div><span class="section-kicker">PROGRAMA DE IDEIAS · JDE PEET'S</span><h1>Ideias que movem<br>o futuro.</h1><p>Consulte suas ideias e acompanhe sua evolução. Encontre colaboradores, descubra melhorias e veja o impacto da inovação no nosso dia a dia.</p></div><div class="people-hero-art" aria-hidden="true"><svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M92 145c-10-10-16-24-16-39 0-30 24-54 54-54s54 24 54 54c0 15-6 29-16 39-7 7-11 13-12 22h-52c-1-9-5-15-12-22Z" fill="#FCF9F4" stroke="#2A5962" stroke-width="5"/><path d="M119 177h22m-19 12h16m-12 10h8" stroke="#8C7454" stroke-width="5" stroke-linecap="round"/><path d="m109 112 18-20 13 13 23-26" stroke="#CC902D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M153 79h10v10" stroke="#CC902D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="73" r="8" fill="#849FA4"/><circle cx="220" cy="106" r="8" fill="#6B7C43"/><circle cx="206" cy="49" r="6" fill="#CC902D"/><path d="m77 73 18 2m90 28 27 3m-7-51-20 9" stroke="#849FA4" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 7"/><path d="M57 161c28 17 58 26 91 26 34 0 66-10 94-30" stroke="#D3BA91" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/></svg></div></section><div class="page-toolbar"><div class="search-box"><span class="search-icon">⌕</span><input id="people-search" type="search" placeholder="Buscar pelo nome do colaborador" autocomplete="off"></div><span class="toolbar-count" id="people-count">Pesquise para começar</span></div><div id="people-grid" class="people-grid"></div>`, 'people');
+  const areas = [...new Set(pageState.people.map((person) => String(person.area || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  pageLayout(`<div class="jpage-head"><h1>Colaboradores e suas ideias</h1><p>Digite um nome ou escolha uma área. Abra um colaborador para ver cada ideia e a situação dela.</p></div><div class="jfilters"><label>Nome<input id="people-search" type="search" placeholder="Ex.: Maria" autocomplete="off"></label><label>Área<select id="people-area"><option value="">Escolha uma área</option>${areas.map((area) => `<option>${pageEsc(area)}</option>`).join('')}</select></label></div><p class="toolbar-count" id="people-count" role="status"></p><div id="people-grid" class="people-grid"></div>`, 'people');
   const draw = () => {
     const term = normalizedPersonName(page$('#people-search').value);
-    const people = term ? pageState.people.filter((person) => normalizedPersonName(person.nome).includes(term)) : [];
-    console.log('Campo utilizado para busca: Nome');
-    console.log('Quantidade encontrada:', people.length);
-    page$('#people-count').textContent = term ? `${people.length} colaboradores encontrados` : 'Pesquise para começar';
-    page$('#people-grid').innerHTML = term ? (people.length ? people.map((person) => `<a class="person-card" href="colaboradores.html?person=${encodeURIComponent(person.nome)}"><div class="person-card-top"><span class="avatar">${pageInitials(person.nome)}</span><span class="card-arrow">↗</span></div><h2>${pageEsc(person.nome)}</h2><p>${pageEsc(person.area)} · Líder: ${pageEsc(person.coordenador)} · ${pageEsc(person.funcao)}</p><div class="person-card-footer"><strong>${person.ideas.length}</strong><span>${person.ideas.length === 1 ? 'ideia registrada' : 'ideias registradas'}</span></div></a>`).join('') : '<div class="empty-search">Nenhum colaborador encontrado.</div>') : '<div class="empty-search"><span class="empty-icon">⌕</span><p>Digite o nome de um colaborador para começar.</p></div>';
+    const area = page$('#people-area').value;
+    const active = Boolean(term || area);
+    const people = active ? pageState.people.filter((person) => (!term || normalizedPersonName(person.nome).includes(term)) && (!area || String(person.area || '').trim() === area)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')) : [];
+    page$('#people-count').textContent = active ? `${people.length} ${people.length === 1 ? 'colaborador encontrado' : 'colaboradores encontrados'}` : '';
+    page$('#people-grid').innerHTML = !active ? '<div class="empty-search">Digite um nome ou escolha uma área para começar.</div>' : people.length ? people.map((person) => `<a class="person-card" href="colaboradores.html?person=${encodeURIComponent(person.nome)}"><div class="person-card-top"><span class="avatar">${pageInitials(person.nome)}</span></div><h2>${pageEsc(person.nome)}</h2><p>${pageEsc(person.funcao)}<br>${pageEsc(person.area)}. Líder: ${pageEsc(person.coordenador)}</p><div class="person-card-footer"><strong>${person.ideas.length}</strong><span>${person.ideas.length === 1 ? 'ideia registrada' : 'ideias registradas'}</span></div></a>`).join('') : '<div class="empty-search">Nenhum colaborador encontrado. Confira o nome ou limpe a área.</div>';
   };
   page$('#people-search').addEventListener('input', draw);
+  page$('#people-area').addEventListener('change', draw);
   draw();
 }
 async function renderPerson(personName) { await getPageData(); const person = pageState.people.find((item) => pageNormalize(item.nome) === pageNormalize(personName)); if (!person) return renderPeople(); pageLayout(`<a class="back-link" href="colaboradores.html">← Todos os colaboradores</a><div class="person-header"><span class="avatar">${pageInitials(person.nome)}</span><div><h1>${pageEsc(person.nome)}</h1><p>${pageEsc(person.funcao)} · ${pageEsc(person.area)} · Líder: ${pageEsc(person.coordenador)}</p></div></div><div class="ideas-heading"><h2>Ideias abertas por ${pageEsc(person.nome.split(' ')[0])}</h2></div>${person.ideas.length ? person.ideas.map(ideaCardPage).join('') : '<div class="empty-search">Nenhuma ideia encontrada.</div>'}`, 'people'); }
@@ -496,6 +548,7 @@ async function initializePortalPage() {
   const queryPerson = query.get('person');
   const queryIdea = query.get('idea');
   try {
+    if (pageName === 'home') await renderHomePage();
     if (pageName === 'people') await (queryPerson ? renderPerson2(queryPerson, queryIdea) : renderPeople());
     if (pageName === 'recognition') await renderRecognitionPage();
     if (pageName === 'coordinators') await renderCoordinatorsPage();

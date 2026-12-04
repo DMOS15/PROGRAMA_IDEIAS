@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jde-ideas-shell-v1';
+const CACHE_NAME = 'jde-ideas-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   './coordenadores.html',
   './admin.html',
   './styles.css',
+  './jde.css',
   './theme-overrides.css',
   './coordinator-dashboard.css',
   './portal-pages.js',

@@ -3,7 +3,7 @@
   "short_name": "JDE Ideas",
   "description": "Plataforma de Inovação Contínua da JDE Peet's.",
   "lang": "pt-BR",
-  "start_url": "./colaboradores.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
