@@ -38,10 +38,8 @@ Se a TI bloquear programas fora da pasta Arquivos de Programas, o atalho não ab
 
 **Toda atualização:**
 1. Dê dois cliques no atalho **Atualizar DMOS**. Abre uma janela preta (deixe aberta) e uma janela do Edge.
-2. No site, entre em Administração com o PIN. Na seção "Atualizar direto do DMOS" há três jeitos de entrar no DMOS:
-   - **Só o ID:** se a janela do programa estiver na conta oficial da JDE, informe o ID e o login pelo SSO termina sozinho.
-   - **ID e senha:** o programa preenche o formulário de login do DMOS. A senha vai só para o programa neste computador (127.0.0.1), fica na memória e é descartada logo depois. Não é salva em arquivo, repositório ou log.
-   - **Pela janela:** deixe o ID em branco e faça o login você mesmo na janela do DMOS (também serve se o DMOS pedir código de verificação).
+2. Login: **na primeira vez**, entre no DMOS pela janela do Edge (Login with SSO, com o seu ID) e, se a Microsoft perguntar "Continuar conectado?", marque **Sim**. O programa guarda só o ID (em `%USERPROFILE%\.programa-ideias-dmos\config.json`) e a sessão fica no perfil próprio do Edge dele. **Nas próximas vezes ele entra sozinho**; se a sessão expirar, refaz o SSO com o ID lembrado e só pede algo se a Microsoft exigir senha/código (a janela vem para a frente e a atualização continua depois). Senha nunca é guardada. Quem não usa SSO pode informar ID e senha na Administração (vai só para o programa, na memória).
+   Depois, no site, entre em Administração com o PIN.
 3. Clique em **Atualizar pelo DMOS**. Se o DMOS pedir uma etapa extra (código/aprovação), conclua na janela e clique de novo.
 4. Confira o resumo e clique em **Publicar**. O upload do Excel continua funcionando como alternativa.
 
@@ -49,7 +47,7 @@ Se a TI bloquear programas fora da pasta Arquivos de Programas, o atalho não ab
 - Ideias (número, título, descrição, status, datas, área de trabalho, subcategoria etc.): lidas do DMOS, só da planta Piumhi, categorias "Pequena/Grande mudança local", criadas a partir de 02/08/2024.
 - Motivo do cancelamento: campo "Notas fechadas" do DMOS. Se estiver vazio, vale o motivo que já estava no portal.
 - Grupo (OPERAÇÃO / ADM...): vem da BASE DMOS pelo nome de quem enviou.
-- CADASTRO: colaboradores ativos do portal SHECard (dados.json do repositório treinamentos-colaboradores). Cargo, área e coordenador vêm de lá; nome completo e turno continuam os do CADASTRO atual. Quem não está mais no SHECard sai da lista; quem é novo entra com o nome curto do SHECard e sem turno (o site avisa). Estagiários e aprendizes ficam, como já era.
+- CADASTRO: colaboradores ativos do portal SHECard (dados.json do repositório treinamentos-colaboradores, lido pela api.github.com porque a rede da JDE bloqueia raw.githubusercontent.com). Cargo, área e coordenador vêm de lá; nome completo e turno continuam os do CADASTRO atual. Quem não está mais no SHECard sai da lista; quem é novo entra com o nome curto do SHECard e sem turno (o site avisa). Estagiários e aprendizes ficam, como já era.
 - BASE DMOS e reconhecimentos: continuam os que já estão publicados. Para mudar a BASE DMOS ainda é preciso subir o Excel.
 
 O status agora é sempre o do DMOS. Ideias que estavam na aba "Ideias Canceladas" mas já não estão canceladas no DMOS aparecem com o status real.
