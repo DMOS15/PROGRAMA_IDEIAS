@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2026.12.10.3"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
+VERSAO = "2026.12.10.4"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
 INSTANCIA = os.environ.get("DMOS_URL", "https://jde.4industry.io").rstrip("/")
 PLANTA = os.environ.get("DMOS_PLANTA", "Piumhi")
 DATA_INICIO = os.environ.get("DMOS_DATA_INICIO", "2024-08-02")  # início do programa
@@ -275,14 +275,26 @@ class SessaoDmos:
         try:
             if not self.page.url.startswith(INSTANCIA):
                 return False
-            return bool(self.page.evaluate("() => !!window.g_ck && !!window.g_user && window.g_user.userID !== 'guest'"))
+            return bool(self.page.evaluate(
+                "() => { const id = (window.g_user && window.g_user.userID) || (window.NOW && NOW.user && NOW.user.userID);"
+                " return !!window.g_ck && !!id && id !== 'guest'; }"
+            ))
         except Exception:
             return False
 
     def usuario(self):
         """ID de quem está logado no DMOS (vazio se ninguém)."""
         try:
-            return str(self.page.evaluate("() => (window.g_user && window.g_user.userName) || ''") or "") if self.logado() else ""
+            if not self.logado():
+                return ""
+            return str(self.page.evaluate("""async () => {
+              if (window.g_user && window.g_user.userName) return window.g_user.userName;
+              const id = window.NOW && NOW.user && NOW.user.userID;
+              const r = await fetch('/api/now/table/sys_user?sysparm_limit=1&sysparm_fields=user_name&sysparm_query=sys_id=' + id,
+                {headers: {Accept: 'application/json', 'X-UserToken': window.g_ck}, credentials: 'include'});
+              const j = r.ok ? await r.json() : {};
+              return ((j.result || [])[0] || {}).user_name || '';
+            }""") or "")
         except Exception:
             return ""
 

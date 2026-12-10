@@ -764,7 +764,7 @@ admin$('#recognition-form').addEventListener('submit', async (event) => {
 });
 
 const dmosBridgeUrl = 'http://127.0.0.1:8765';
-const dmosProgramVersion = '2026.12.10.3'; // igual a VERSAO em automacao/dmos_atualizar.py
+const dmosProgramVersion = '2026.12.10.4'; // igual a VERSAO em automacao/dmos_atualizar.py
 admin$('#dmos-update')?.addEventListener('click', async (event) => {
   const button = event.currentTarget; const message = admin$('#dmos-message');
   const show = (text, isError) => { message.style.color = isError ? 'var(--red)' : ''; message.textContent = text; };
