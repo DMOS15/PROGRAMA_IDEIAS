@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2026.12.10.4"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
+VERSAO = "2026.12.10.5"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
 INSTANCIA = os.environ.get("DMOS_URL", "https://jde.4industry.io").rstrip("/")
 PLANTA = os.environ.get("DMOS_PLANTA", "Piumhi")
 DATA_INICIO = os.environ.get("DMOS_DATA_INICIO", "2024-08-02")  # início do programa
@@ -91,23 +91,35 @@ def salvar_id(id_usuario):
 
 
 # ---------------------------------------------------------------- cadastro (SHECard)
+SHECARD_API = "https://api.github.com/repos/DMOS15/treinamentos-colaboradores/contents/dados.json?ref=main"
+
+
 def baixar_shecard(sessao=None):
     """Lista de colaboradores ativos do portal SHECard (um item por colaborador).
 
-    Primeiro pelo Edge do programa (passa pelo proxy da empresa, como o navegador normal);
-    se não der, direto pelo Python."""
-    linhas = None
-    if sessao is not None and hasattr(sessao, "baixar_json"):
+    A rede da JDE corta raw.githubusercontent.com, então tenta primeiro a API do GitHub
+    (api.github.com, que passa), depois o endereço direto e, por fim, o Edge do programa."""
+    import urllib.request
+
+    tentativas = [(SHECARD_API, {"Accept": "application/vnd.github.raw"}), (CADASTRO_URL, {})]
+    if "SHECARD_URL" in os.environ:
+        tentativas.reverse()
+    linhas, erros = None, []
+    for url, extra in tentativas:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "dmos-atualizar", **extra})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                linhas = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as erro:
+            erros.append(f"{url.split('/')[2]}: {erro}")
+    if not isinstance(linhas, list) and sessao is not None and hasattr(sessao, "baixar_json"):
         try:
             linhas = sessao.baixar_json(CADASTRO_URL)
-        except Exception:
-            linhas = None
+        except Exception as erro:
+            erros.append(f"Edge: {erro}")
     if not isinstance(linhas, list):
-        import urllib.request
-
-        req = urllib.request.Request(CADASTRO_URL, headers={"User-Agent": "dmos-atualizar"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            linhas = json.loads(resp.read().decode("utf-8"))
+        raise RuntimeError("; ".join(erros))
     pessoas = {}
     for linha in linhas:
         pessoas.setdefault(str(linha.get("IDFIXO")), linha)
@@ -328,13 +340,14 @@ class SessaoDmos:
         return self.page
 
     def baixar_json(self, url):
-        pagina = self._pagina()
-        if not pagina.url.startswith("http"):
-            pagina.goto(f"{INSTANCIA}/", wait_until="domcontentloaded")
-        return pagina.evaluate(
-            "async (u) => { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }",
-            url,
-        )
+        aba = self.ctx.new_page()
+        try:
+            resp = aba.goto(url, wait_until="load", timeout=30000)
+            if not resp or not resp.ok:
+                raise RuntimeError(f"HTTP {resp.status if resp else '?'}")
+            return json.loads(resp.text())
+        finally:
+            aba.close()
 
     def _ajudar_microsoft(self):
         """Na tela da Microsoft: escolhe a conta se só houver uma e responde "Sim" em
