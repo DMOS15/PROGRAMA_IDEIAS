@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+VERSAO = "2026.12.10"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
 INSTANCIA = os.environ.get("DMOS_URL", "https://jde.4industry.io").rstrip("/")
 PLANTA = os.environ.get("DMOS_PLANTA", "Piumhi")
 DATA_INICIO = os.environ.get("DMOS_DATA_INICIO", "2024-08-02")  # início do programa
@@ -357,7 +358,7 @@ def criar_servidor(fila):
             if origem and origem not in ORIGENS:
                 return self._json(403, {"error": "Origem não autorizada."})
             if self.path.split("?")[0] == "/status":
-                return self._json(200, {"ok": True, "programa": "dmos_atualizar", "planta": PLANTA})
+                return self._json(200, {"ok": True, "programa": "dmos_atualizar", "versao": VERSAO, "planta": PLANTA})
             self._json(404, {"error": "Não encontrado."})
 
         def do_POST(self):
@@ -430,6 +431,14 @@ def main():
     ap.add_argument("--teste", action="store_true", help="usa dados de exemplo, sem navegador")
     args = ap.parse_args()
 
+    servidor = None
+    if not args.arquivo:
+        try:  # liga a ponte antes do navegador: se a porta estiver ocupada, o programa já está aberto
+            fila = queue.Queue()
+            servidor = criar_servidor(fila)
+        except OSError:
+            sys.exit(f"O programa Atualizar DMOS já está aberto em outra janela (porta {PORTA}). Use aquela janela.")
+    print(f"Atualizar DMOS {VERSAO} - abrindo o navegador...")
     sessao = SessaoTeste() if args.teste else SessaoDmos()
     try:
         if not args.teste:
@@ -447,10 +456,9 @@ def main():
             Path(args.arquivo).write_text(json.dumps(corpo, ensure_ascii=False, indent=1), encoding="utf-8")
             print(f"{len(corpo['ideias'])} ideias gravadas em {args.arquivo}")
             return
-        fila = queue.Queue()
-        servidor = criar_servidor(fila)
         threading.Thread(target=servidor.serve_forever, daemon=True).start()
-        print(f"Pronto. Deixe esta janela aberta e use o botão na Administração do site (porta {PORTA}).")
+        print("Pronto. Deixe esta janela aberta e use o botão \"Atualizar pelo DMOS\" em")
+        print("https://programaideias.vercel.app/admin.html (depois do PIN). Para sair, feche esta janela.")
         while True:  # o navegador só pode ser usado por esta thread
             atual, resposta = fila.get()
             resposta.put(executar(sessao, atual))

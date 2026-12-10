@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jde-ideas-shell-v3';
+const CACHE_NAME = 'jde-ideas-shell-v4';
 const APP_SHELL = [
   './',
   './index.html',

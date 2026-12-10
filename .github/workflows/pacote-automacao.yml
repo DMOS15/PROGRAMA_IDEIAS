@@ -1,0 +1,71 @@
+name: Pacote Atualizar DMOS (Windows)
+
+# Monta o pacote portátil (Python próprio + Playwright) que a Administração oferece para baixar,
+# testa no Windows com o Edge e publica em Releases > automacao > Atualizar-DMOS.zip
+on:
+  push:
+    branches: [main]
+    paths: ["automacao/**", ".github/workflows/pacote-automacao.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pacote:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Montar pacote
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = python -c "import platform; print(platform.python_version())"
+          $raiz = "build\Atualizar-DMOS"
+          New-Item -ItemType Directory -Force "$raiz\python", "$raiz\app" | Out-Null
+          Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile build\embed.zip
+          Expand-Archive build\embed.zip -DestinationPath "$raiz\python"
+          python -m pip install --no-compile --target "$raiz\python\site-packages" -r automacao\requirements.txt
+          $pth = Get-ChildItem "$raiz\python\python*._pth" | Select-Object -First 1
+          $zipStd = (Get-ChildItem "$raiz\python\python3*.zip" | Select-Object -First 1).Name
+          Set-Content -Encoding ascii $pth.FullName "$zipStd`r`n.`r`nsite-packages`r`nimport site"
+          Copy-Item automacao\dmos_atualizar.py "$raiz\app\"
+          Copy-Item automacao\pacote\* "$raiz\"
+          Get-ChildItem $raiz
+
+      - name: Testar pacote (Python próprio, Playwright com Edge e ponte local)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $py = "build\Atualizar-DMOS\python\python.exe"
+          & $py -c "from playwright.sync_api import sync_playwright as s; p=s().start(); b=p.chromium.launch(channel='msedge'); pg=b.new_page(); pg.set_content('<b>ok</b>'); print('Edge ok:', pg.inner_text('b')); b.close(); p.stop()"
+          if ($LASTEXITCODE) { throw 'Playwright/Edge falhou' }
+          $proc = Start-Process $py -ArgumentList 'build\Atualizar-DMOS\app\dmos_atualizar.py','--teste' -PassThru -NoNewWindow
+          Start-Sleep 5
+          $st = Invoke-RestMethod http://127.0.0.1:8765/status
+          "status: $($st | ConvertTo-Json -Compress)"
+          if (-not $st.ok -or -not $st.versao) { throw 'status sem versao' }
+          $r = Invoke-RestMethod http://127.0.0.1:8765/atualizar -Method Post -ContentType 'application/json' -Headers @{Origin='https://programaideias.vercel.app'} -Body '{"cadastro":[],"baseDmos":[]}'
+          "ideias: $($r.ideias.Count)"
+          if ($r.ideias.Count -lt 1) { throw 'ponte não devolveu ideias' }
+          Stop-Process $proc.Id
+
+      - name: Compactar
+        shell: pwsh
+        run: Compress-Archive build\Atualizar-DMOS -DestinationPath Atualizar-DMOS.zip
+
+      - name: Publicar em Releases
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view automacao >/dev/null 2>&1 || gh release create automacao --latest=false \
+            --title "Programa Atualizar DMOS" \
+            --notes "Pacote para a página Administração do Programa de Ideias. Baixe Atualizar-DMOS.zip, extraia e rode INSTALAR.bat."
+          gh release upload automacao Atualizar-DMOS.zip --clobber

@@ -764,6 +764,7 @@ admin$('#recognition-form').addEventListener('submit', async (event) => {
 });
 
 const dmosBridgeUrl = 'http://127.0.0.1:8765';
+const dmosProgramVersion = '2026.12.10'; // igual a VERSAO em automacao/dmos_atualizar.py
 admin$('#dmos-update')?.addEventListener('click', async (event) => {
   const button = event.currentTarget; const message = admin$('#dmos-message');
   const show = (text, isError) => { message.style.color = isError ? 'var(--red)' : ''; message.textContent = text; };
@@ -772,8 +773,10 @@ admin$('#dmos-update')?.addEventListener('click', async (event) => {
   button.disabled = true;
   try {
     show('Procurando o programa "Atualizar DMOS" neste computador...');
-    try { const status = await fetch(`${dmosBridgeUrl}/status`, { cache: 'no-store' }); if (!status.ok) throw new Error('status'); }
-    catch (error) { throw new Error('O programa "Atualizar DMOS" não está aberto neste computador. Abra-o (pasta automacao, veja o COMO-ATUALIZAR.md) e tente de novo.'); }
+    let programVersion = '';
+    try { const status = await fetch(`${dmosBridgeUrl}/status`, { cache: 'no-store' }); if (!status.ok) throw new Error('status'); programVersion = (await status.json().catch(() => ({}))).versao || ''; }
+    catch (error) { throw new Error('O programa "Atualizar DMOS" não está aberto neste computador. Abra pelo atalho "Atualizar DMOS" na área de trabalho e tente de novo. Ainda não instalou? Use o botão "Baixar programa" acima.'); }
+    const outdated = programVersion !== dmosProgramVersion ? ` Há uma versão nova do programa: clique em "Baixar programa" e rode o INSTALAR.bat de novo quando puder.` : '';
     const current = await loadAdminCurrentData();
     const base = current.data || {};
     show('Lendo as ideias no DMOS... isso leva alguns segundos.');
@@ -787,7 +790,7 @@ admin$('#dmos-update')?.addEventListener('click', async (event) => {
     const transfer = new DataTransfer(); transfer.items.add(file);
     const input = admin$('#excel-upload'); input.files = transfer.files;
     input.dispatchEvent(new Event('change'));
-    show(`Dados do DMOS recebidos. Confira o resumo na seção "Upload do Excel" abaixo e clique em Publicar.${notices.length ? ` Avisos: ${notices.join(' ')}` : ''}`);
+    show(`Dados do DMOS recebidos. Confira o resumo na seção "Upload do Excel" abaixo e clique em Publicar.${notices.length ? ` Avisos: ${notices.join(' ')}` : ''}${outdated}`);
   } catch (error) { show(error.message, true); }
   finally { passwordInput.value = ''; button.disabled = false; }
 });

@@ -1,0 +1,17 @@
+ATUALIZAR DMOS - Programa de Ideias JDE Piumhi
+==============================================
+
+Instalar (uma vez por computador)
+1. Clique com o botao direito em "Atualizar-DMOS.zip" (pasta Downloads) > Extrair tudo...
+2. Na pasta extraida, de dois cliques em INSTALAR.bat.
+   Se o Windows avisar "O Windows protegeu o computador", clique em "Mais informacoes" > "Executar assim mesmo".
+3. Aparece o atalho "Atualizar DMOS" na area de trabalho. Pode apagar o ZIP e a pasta extraida.
+
+Usar (toda atualizacao)
+1. Dois cliques no atalho "Atualizar DMOS". Abre uma janela preta (deixe aberta) e uma janela do Edge.
+2. No site: https://programaideias.vercel.app/admin.html > PIN > "Atualizar pelo DMOS".
+3. Confira o resumo e clique em Publicar. Para fechar o programa, feche a janela preta.
+
+Nao precisa de Python nem de administrador: o pacote ja traz um Python proprio e usa o Edge do computador.
+Senha: nunca e salva. Ela vai do site so para este programa (127.0.0.1), fica na memoria e e descartada.
+Se o computador bloquear o programa, use o upload do Excel na Administracao, que continua funcionando.
