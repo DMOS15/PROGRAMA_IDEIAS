@@ -31,6 +31,39 @@ function resolveIdeaPerson(idea, data, activePeople) {
   const cadastroPerson = cadastroMatches.length === 1 ? cadastroMatches[0] : null;
   return { cadastroPerson, dmosMatches };
 }
+const REQUIRED_COLUMNS = {
+  ideias: [['Número', 'Numero'], ['Status'], ['Enviado por'], ['Criada'], ['Subcategoria', 'Sub categoria']],
+  cadastro: [['NOME', 'Nome'], ['STATUS', 'Status'], ['ÁREA', 'Área']],
+  baseDmos: [['Base DMOS'], ['NOME', 'Nome']]
+};
+const KNOWN_STATUSES = ['rascunho', 'em andamento', 'resolvido', 'fechado', 'cancelado'];
+function missingColumns(rows, groups) {
+  const headers = rows.length ? Object.keys(rows[0]).map(adminNormalize) : [];
+  return groups.filter((names) => !names.some((name) => headers.includes(adminNormalize(name)))).map((names) => names[0]);
+}
+function assertWorkbookStructure({ ideaRows, cadastroSheet, peopleRows, dmosSheet, dmosRows }) {
+  const problems = [];
+  if (!ideaRows.length) problems.push('A aba "tabela ideias" está vazia.');
+  else { const missing = missingColumns(ideaRows, REQUIRED_COLUMNS.ideias); if (missing.length) problems.push(`Na aba "tabela ideias" faltam as colunas: ${missing.join(', ')}.`); }
+  if (!cadastroSheet) problems.push('A aba "CADASTRO" não foi encontrada.');
+  else { const missing = missingColumns(peopleRows, REQUIRED_COLUMNS.cadastro); if (missing.length) problems.push(`Na aba "CADASTRO" faltam as colunas: ${missing.join(', ')}.`); }
+  if (!dmosSheet) problems.push('A aba "BASE DMOS" não foi encontrada.');
+  else { const missing = missingColumns(dmosRows, REQUIRED_COLUMNS.baseDmos); if (missing.length) problems.push(`Na aba "BASE DMOS" faltam as colunas: ${missing.join(', ')}.`); }
+  if (problems.length) throw new Error(`A planilha não está no formato esperado. ${problems.join(' ')} Confira se é a planilha "KPIS DASH - PROGRAMA DE IDEIAS" exportada do DMOS.`);
+}
+function collectImportWarnings(data, unmatchedCount) {
+  const warnings = [];
+  const seen = new Set(); const duplicated = new Set();
+  data.ideias.forEach((idea) => { const key = ideaNumberKey(idea.numero); if (seen.has(key)) duplicated.add(key); seen.add(key); });
+  if (duplicated.size) warnings.push(`${duplicated.size} número(s) de ideia repetido(s), por exemplo: ${[...duplicated].slice(0, 5).join(', ')}.`);
+  const badStatus = data.ideias.filter((idea) => !KNOWN_STATUSES.includes(adminNormalize(idea.status)));
+  if (badStatus.length) warnings.push(`${badStatus.length} ideia(s) com status vazio ou desconhecido (ex.: ${[...new Set(badStatus.map((idea) => idea.status || 'vazio'))].slice(0, 4).join(', ')}).`);
+  const noDate = data.ideias.filter((idea) => !String(idea.criada || '').trim());
+  if (noDate.length) warnings.push(`${noDate.length} ideia(s) sem data de criação.`);
+  if (unmatchedCount) warnings.push(`${unmatchedCount} ideia(s) não foram ligadas a nenhum colaborador ativo do CADASTRO (a pessoa pode estar inativa ou com nome diferente na BASE DMOS). Elas contam nos totais, mas não aparecem na página do colaborador.`);
+  return warnings;
+}
+let importWarnings = [];
 const emptyData = () => ({ metadata: {}, cadastro: [], baseDmos: [], ideias: [], canceladas: [], reconhecidas: { trimestre: [], semestre: [] } });
 const historyStorageKey = 'portalHistoricoAtualizacoes';
 const dataStorageKey = 'programaIdeiasData';
@@ -194,7 +227,7 @@ function renderUploadSummary(data, fileName = '') {
   const metrics = datasetMetrics(data);
   const updatedAt = data.metadata?.updatedAt ? new Date(data.metadata.updatedAt) : null;
   const updatedLabel = updatedAt && !Number.isNaN(updatedAt.getTime()) ? updatedAt.toLocaleString('pt-BR') : 'Não informada';
-  summary.innerHTML = `<div style="display:grid;gap:12px">${fileName ? `<div><strong>Arquivo selecionado</strong><div>${escapeHistoryCell(fileName)}</div></div>` : ''}<div><strong>Resumo da carga</strong><div>${metrics.ideas} ideias · ${metrics.collaborators} colaboradores · ${metrics.areas} áreas</div><small>Última atualização: ${escapeHistoryCell(updatedLabel)}</small></div></div>`;
+  summary.innerHTML = `<div style="display:grid;gap:12px">${fileName ? `<div><strong>Arquivo selecionado</strong><div>${escapeHistoryCell(fileName)}</div></div>` : ''}<div><strong>Resumo da carga</strong><div>${metrics.ideas} ideias · ${metrics.collaborators} colaboradores · ${metrics.areas} áreas</div><small>Última atualização: ${escapeHistoryCell(updatedLabel)}</small></div>${importWarnings.length ? `<div role="alert" style="border:1px solid #c98a00;background:#fff7e0;color:#5c4000;border-radius:8px;padding:10px 12px"><strong>Atenção (a carga foi aceita, mas confira):</strong><ul style="margin:6px 0 0 18px">${importWarnings.map((item) => `<li>${escapeHistoryCell(item)}</li>`).join('')}</ul></div>` : '<div style="color:#1d6b3a"><strong>Nenhum alerta.</strong> A planilha passou em todas as verificações.</div>'}</div>`;
   summary.hidden = false;
 }
 function updatePublishButton() {
@@ -280,7 +313,6 @@ function setupAdminReliabilityUI() {
   if (excelInput) excelInput.accept = '.xlsx,.xls';
   const excelLabel = uploadBox.querySelector('.upload-label');
   if (excelLabel) excelLabel.textContent = 'Selecionar Excel';
-  uploadBox.closest('.admin-section')?.querySelector('p')?.remove();
   const publishButton = document.createElement('button');
   publishButton.type = 'button';
   publishButton.id = 'publish-portal';
@@ -584,7 +616,8 @@ admin$('#excel-upload').addEventListener('change', async (event) => {
   const file = event.target.files[0]; if (!file) return;
   try {
     let data;
-    admin$('#upload-summary').hidden = true;
+    admin$('#upload-summary').hidden = true; importWarnings = [];
+    admin$('#upload-message').style.color = ''; admin$('#upload-message').textContent = 'Lendo a planilha...';
     if (file.name.toLowerCase().endsWith('.json')) data = JSON.parse(await file.text());
     else {
       const workbook = XLSX.read(await file.arrayBuffer(), { type: 'array' });
@@ -601,6 +634,7 @@ admin$('#excel-upload').addEventListener('change', async (event) => {
       const cancelRows = cancelSheet ? XLSX.utils.sheet_to_json(cancelSheet, { defval: '', raw: false }) : [];
       const peopleRows = cadastroSheet ? XLSX.utils.sheet_to_json(cadastroSheet, { defval: '', raw: false }) : [];
       const dmosRows = dmosSheet ? XLSX.utils.sheet_to_json(dmosSheet, { defval: '', raw: false }) : [];
+      assertWorkbookStructure({ ideaRows, cadastroSheet, peopleRows, dmosSheet, dmosRows });
       const ideiasPrincipais = ideaRows.map((row) => ({ numero: valueOf(row, ['Número', 'Numero']), descricaoCurta: valueOf(row, ['Descrição curta']), descricao: valueOf(row, ['Descrição', 'Descrição da dúvida']), status: valueOf(row, ['Status']), enviadoPor: valueOf(row, ['Enviado por']), categoria: valueOf(row, ['Categoria']), subcategoria: valueOf(row, ['Subcategoria', 'Sub categoria']), criada: valueOf(row, ['Criada']), areaTrabalho: valueOf(row, ['Área de trabalho']), atualizado: valueOf(row, ['Atualizado']), atribuidoA: valueOf(row, ['Atribuído a', 'Atribuído']), grupoAtribuicao: valueOf(row, ['Grupo de atribuição']), fechado: valueOf(row, ['Fechado']), grupo: valueOf(row, ['Grupo']), autor: valueOf(row, ['Enviado por']) })).filter((idea) => ideaNumberKey(idea.numero));
       data = { metadata: { updatedAt: new Date().toISOString(), version: '1.0.0', updateReason: 'Upload via administração', updatedBy: 'Administração' }, cadastro: peopleRows.filter((row) => adminNormalize(valueOf(row, ['STATUS', 'Status'])) === 'ativo').map((row) => ({ nome: valueOf(row, ['NOME', 'Nome']), turno: valueOf(row, ['TURNO', 'Turno']), turnoComp: valueOf(row, ['TURNO COMP']), coordenador: valueOf(row, ['COORDENADOR', 'Coordenador']), funcao: valueOf(row, ['FUNÇÃO', 'Função']), status: valueOf(row, ['STATUS', 'Status']), area: valueOf(row, ['ÁREA', 'Área']) })), baseDmos: dmosRows.map((row) => ({ baseDmos: valueOf(row, ['Base DMOS']), nome: valueOf(row, ['NOME', 'Nome']), tipo: valueOf(row, ['TIPO', 'Tipo']), cargo: valueOf(row, ['CARGO', 'Cargo']), area: valueOf(row, ['AREA', 'Área']), coordenador: valueOf(row, ['COORDENADOR', 'Coordenador']) })), ideias: ideiasPrincipais, canceladas: cancelRows.map((row) => ({ numero: valueOf(row, ['Número', 'Numero']), motivo: valueOf(row, ['Descrição curta', 'Descrição', 'Motivo do cancelamento']) })).filter((row) => ideaNumberKey(row.numero)), reconhecidas: { trimestre: [], semestre: [] } };
     }
@@ -634,6 +668,7 @@ admin$('#excel-upload').addEventListener('change', async (event) => {
     console.table(associatedIdeas.slice(0, 100).map(({ idea, cadastroPerson, dmosMatches }) => ({ 'Número ideia': idea.numero, 'Enviado por': idea.enviadoPor, 'Base DMOS encontrado': dmosMatches.map((entry) => entry.baseDmos || '').filter(Boolean).join(' | '), 'Nome oficial encontrado': cadastroPerson.nome, Status: 'Associada' })));
     console.info('20 primeiras ideias sem correspondência:');
     console.table(unmatchedIdeas.slice(0, 20).map(({ idea, dmosMatches }) => ({ numero: idea.numero, enviadoPor: idea.enviadoPor, baseDMOS: dmosMatches.map((entry) => entry.baseDmos || '').filter(Boolean).join(' | '), nomesTAB_COLAB: dmosMatches.map((entry) => entry.nome).filter(Boolean).join(' | '), status: 'Sem correspondência' })));
+    importWarnings = collectImportWarnings(data, unmatchedIdeas.length);
     const areaCount = cadastroAreas.length || ideaAreas.length || dmosAreas.length;
     const metrics = datasetMetrics(data);
     console.info('[Validação] Ideias:', metrics.ideas, 'Colaboradores:', metrics.collaborators, 'Áreas:', metrics.areas, 'Canceladas:', metrics.cancelled, 'Subcategorias:', metrics.subcategories);

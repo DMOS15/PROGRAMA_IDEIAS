@@ -87,3 +87,6 @@ h1,h2,h3,.person-card h2,.person-header h1,.recognition-card h3,.recognition-sec
 @media(max-width:1500px){.jbar .install-app{display:none}}
 @media(max-width:1180px){.jbar{flex-wrap:wrap}}
 .admin-gate h1,.admin-panel h1,.admin-section h2{font-family:'Space Grotesk','DM Sans',system-ui,Arial,sans-serif !important}
+
+/* Reconhecimento: com um único ranking, ocupa a largura toda */
+.recognition-ranking-grid.recognition-ranking-single{grid-template-columns:1fr}
