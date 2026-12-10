@@ -26,7 +26,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSAO = "2026.12.10"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
+VERSAO = "2026.12.10.3"  # suba junto com VERSAO_AUTOMACAO em admin.js quando mudar o programa
 INSTANCIA = os.environ.get("DMOS_URL", "https://jde.4industry.io").rstrip("/")
 PLANTA = os.environ.get("DMOS_PLANTA", "Piumhi")
 DATA_INICIO = os.environ.get("DMOS_DATA_INICIO", "2024-08-02")  # início do programa
@@ -42,6 +42,7 @@ ORIGENS = {
     "http://127.0.0.1:8000",
 }
 ORIGENS |= {o.strip().rstrip("/") for o in os.environ.get("DMOS_ORIGENS", "").split(",") if o.strip()}
+CONFIG = PERFIL.parent / "config.json"  # guarda só o ID do DMOS (não é segredo). Senha nunca.
 CADASTRO_URL = os.environ.get(
     "SHECARD_URL", "https://raw.githubusercontent.com/DMOS15/treinamentos-colaboradores/main/dados.json"
 )
@@ -69,14 +70,44 @@ def data_iso(texto):
 
 
 
-# ---------------------------------------------------------------- cadastro (SHECard)
-def baixar_shecard():
-    """Lista de colaboradores ativos do portal SHECard (um item por colaborador)."""
-    import urllib.request
+# ---------------------------------------------------------------- ID lembrado
+def id_salvo():
+    try:
+        return str(json.loads(CONFIG.read_text(encoding="utf-8")).get("id") or "").strip()
+    except Exception:
+        return ""
 
-    req = urllib.request.Request(CADASTRO_URL, headers={"User-Agent": "dmos-atualizar"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        linhas = json.loads(resp.read().decode("utf-8"))
+
+def salvar_id(id_usuario):
+    id_usuario = (id_usuario or "").strip()
+    if not id_usuario or id_usuario == id_salvo():
+        return
+    try:
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        CONFIG.write_text(json.dumps({"id": id_usuario}), encoding="utf-8")
+        print(f"ID do DMOS lembrado neste computador ({id_usuario}). Nas próximas vezes o login é automático.")
+    except Exception:
+        pass
+
+
+# ---------------------------------------------------------------- cadastro (SHECard)
+def baixar_shecard(sessao=None):
+    """Lista de colaboradores ativos do portal SHECard (um item por colaborador).
+
+    Primeiro pelo Edge do programa (passa pelo proxy da empresa, como o navegador normal);
+    se não der, direto pelo Python."""
+    linhas = None
+    if sessao is not None and hasattr(sessao, "baixar_json"):
+        try:
+            linhas = sessao.baixar_json(CADASTRO_URL)
+        except Exception:
+            linhas = None
+    if not isinstance(linhas, list):
+        import urllib.request
+
+        req = urllib.request.Request(CADASTRO_URL, headers={"User-Agent": "dmos-atualizar"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            linhas = json.loads(resp.read().decode("utf-8"))
     pessoas = {}
     for linha in linhas:
         pessoas.setdefault(str(linha.get("IDFIXO")), linha)
@@ -230,7 +261,7 @@ class SessaoDmos:
             try:
                 opcoes = {"channel": canal} if canal else {}
                 self.ctx = self._pw.chromium.launch_persistent_context(
-                    str(PERFIL), headless=False, viewport={"width": 1100, "height": 800}, **opcoes
+                    str(PERFIL), headless=False, viewport={"width": 1100, "height": 800}, chromium_sandbox=True, **opcoes
                 )
                 break
             except Exception as erro:  # navegador não instalado: tenta o próximo
@@ -248,13 +279,75 @@ class SessaoDmos:
         except Exception:
             return False
 
+    def usuario(self):
+        """ID de quem está logado no DMOS (vazio se ninguém)."""
+        try:
+            return str(self.page.evaluate("() => (window.g_user && window.g_user.userName) || ''") or "") if self.logado() else ""
+        except Exception:
+            return ""
+
+    def garantir_login(self, id_usuario=None, senha=None):
+        """Logado? segue. Senão entra sozinho pelo SSO com o ID informado ou o lembrado."""
+        if self.logado():
+            return
+        self._pagina()
+        self.abrir()
+        for _ in range(15):
+            self.page.wait_for_timeout(1000)
+            if self.logado():
+                return
+        id_usuario = (id_usuario or "").strip() or id_salvo()
+        if not id_usuario:
+            self.page.goto(f"{INSTANCIA}/login_locate_sso.do", wait_until="domcontentloaded")
+            self.page.bring_to_front()
+            raise LoginNecessario(
+                "Primeira vez neste computador: na janela do DMOS, entre com seu ID em \"Login with SSO\" "
+                "e clique de novo. Depois disso o programa lembra o ID e entra sozinho."
+            )
+        self.entrar(id_usuario, senha)
+
     def abrir(self):
         self.page.goto(f"{INSTANCIA}/x/ap4/oe", wait_until="domcontentloaded")
 
-    def entrar(self, id_usuario, senha=None, espera=45):
-        """Entra no DMOS. Com senha: formulário de ID e senha. Sem senha: SSO da JDE só com o ID
-        (funciona se este navegador já estiver na conta oficial). A senha só existe em memória."""
+    def _pagina(self):
+        """Garante uma aba aberta (se a aba do programa foi fechada, abre outra)."""
+        if self.page.is_closed():
+            self.page = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
+        return self.page
+
+    def baixar_json(self, url):
+        pagina = self._pagina()
+        if not pagina.url.startswith("http"):
+            pagina.goto(f"{INSTANCIA}/", wait_until="domcontentloaded")
+        return pagina.evaluate(
+            "async (u) => { const r = await fetch(u, {cache: 'no-store'}); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }",
+            url,
+        )
+
+    def _ajudar_microsoft(self):
+        """Na tela da Microsoft: escolhe a conta se só houver uma e responde "Sim" em
+        "Continuar conectado?" (assim as próximas vezes entram sozinhas). Não digita senha."""
+        pagina = self.page
+        if "login.microsoftonline.com" not in pagina.url and "login.live.com" not in pagina.url:
+            return
+        try:
+            if pagina.locator("#KmsiCheckboxField, #KmsiDescription").count():
+                if pagina.locator("#KmsiCheckboxField").count():
+                    pagina.locator("#KmsiCheckboxField").check(timeout=2000)
+                pagina.click("#idSIButton9", timeout=2000)
+                return
+            contas = pagina.locator("#tilesHolder [data-test-id]")
+            if contas.count() == 1:
+                contas.first.click(timeout=2000)
+        except Exception:
+            pass
+
+    def entrar(self, id_usuario, senha=None, espera=180):
+        """Entra no DMOS. Com senha: formulário de ID e senha. Sem senha: SSO da JDE só com o ID.
+        Se faltar alguma etapa (senha da Microsoft, código), a janela vem para a frente e o
+        programa espera você concluir; a atualização continua sozinha depois. Senha só em memória."""
         id_usuario = (id_usuario or "").strip()
+        self._pagina()
         if senha:
             self.page.goto(f"{INSTANCIA}/login.do", wait_until="domcontentloaded")
             self.page.fill("#user_name", id_usuario)
@@ -264,31 +357,27 @@ class SessaoDmos:
             self.page.goto(f"{INSTANCIA}/login_locate_sso.do", wait_until="domcontentloaded")
             self.page.fill("#sso_selector_id", id_usuario)
             self.page.click("button[type=submit]")
-        for _ in range(espera):
-            self.page.wait_for_timeout(1000)
+        avisou = False
+        for segundo in range(espera):
+            try:
+                self._pagina().wait_for_timeout(1000)
+            except Exception:
+                continue
             if self.logado():
                 return
+            self._ajudar_microsoft()
+            if segundo == 12 and not avisou:
+                avisou = True
+                self.page.bring_to_front()
+                print("O DMOS/Microsoft pediu mais uma etapa: conclua o login na janela do Edge. Eu espero.")
         self.page.bring_to_front()
-        if senha:
-            raise LoginNecessario(
-                "O DMOS não aceitou o ID e a senha, ou pediu mais uma etapa (código/aprovação). "
-                "Veja a janela do DMOS, conclua o login nela e clique de novo."
-            )
         raise LoginNecessario(
-            "O login pelo ID não terminou sozinho (este navegador pode não estar na conta oficial ou o DMOS "
-            "pediu mais uma etapa). Conclua o login na janela do DMOS e clique de novo, ou informe ID e senha."
+            "O login não terminou em 3 minutos. Conclua o login na janela do DMOS e clique de novo."
+            + ("" if senha else " Se você não usa o SSO, informe ID e senha.")
         )
 
     def buscar(self):
-        if not self.logado():
-            self.abrir()
-            self.page.wait_for_timeout(4000)
-            if not self.logado():
-                self.page.bring_to_front()
-                raise LoginNecessario(
-                    "Você não está logado no DMOS. Informe seu ID (e a senha, se não estiver na conta oficial) "
-                    "ou entre na janela do DMOS e clique de novo."
-                )
+        self.garantir_login()
         js = """
         async ({planta, campos}) => {
           const H = {headers: {Accept: 'application/json', 'X-UserToken': window.g_ck}, credentials: 'include'};
@@ -385,12 +474,14 @@ def executar(sessao, atual):
     id_usuario = atual.pop("id", None)
     senha = atual.pop("senha", None)
     try:
-        if id_usuario and hasattr(sessao, "entrar") and not sessao.logado():
-            sessao.entrar(id_usuario, senha or None)
+        if hasattr(sessao, "garantir_login"):
+            sessao.garantir_login(id_usuario, senha or None)
         registros = sessao.buscar()
+        if hasattr(sessao, "usuario"):
+            salvar_id(sessao.usuario() or id_usuario)
         avisos = []
         try:
-            pessoas = baixar_shecard()
+            pessoas = baixar_shecard(sessao)
         except Exception as erro:
             pessoas = None
             avisos.append(f"SHECard indisponível ({erro}).")
@@ -442,7 +533,12 @@ def main():
     sessao = SessaoTeste() if args.teste else SessaoDmos()
     try:
         if not args.teste:
-            sessao.abrir()
+            try:
+                sessao.garantir_login()
+                print("Logado no DMOS.")
+                salvar_id(sessao.usuario())
+            except LoginNecessario as erro:
+                print(erro)
         if args.arquivo:
             if not args.teste and not sessao.logado():
                 print("Entre no DMOS na janela que abriu (a senha só você digita)...")
@@ -460,7 +556,12 @@ def main():
         print("Pronto. Deixe esta janela aberta e use o botão \"Atualizar pelo DMOS\" em")
         print("https://programaideias.vercel.app/admin.html (depois do PIN). Para sair, feche esta janela.")
         while True:  # o navegador só pode ser usado por esta thread
-            atual, resposta = fila.get()
+            try:
+                atual, resposta = fila.get(timeout=3)
+            except queue.Empty:
+                if not args.teste and not id_salvo():
+                    salvar_id(sessao.usuario())  # primeira vez: guarda o ID assim que o login for feito na janela
+                continue
             resposta.put(executar(sessao, atual))
     except KeyboardInterrupt:
         pass
