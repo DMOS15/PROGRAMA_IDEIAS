@@ -36,7 +36,7 @@ const REQUIRED_COLUMNS = {
   cadastro: [['NOME', 'Nome'], ['STATUS', 'Status'], ['ÁREA', 'Área']],
   baseDmos: [['Base DMOS'], ['NOME', 'Nome']]
 };
-const KNOWN_STATUSES = ['rascunho', 'em andamento', 'resolvido', 'fechado', 'cancelado'];
+const KNOWN_STATUSES = ['rascunho', 'em andamento', 'resolvido', 'fechado', 'cancelado', 'planejado', 'rejeitado'];
 function missingColumns(rows, groups) {
   const headers = rows.length ? Object.keys(rows[0]).map(adminNormalize) : [];
   return groups.filter((names) => !names.some((name) => headers.includes(adminNormalize(name)))).map((names) => names[0]);
@@ -761,4 +761,28 @@ admin$('#recognition-form').addEventListener('submit', async (event) => {
     console.error('[Reconhecimento] Falha ao salvar cadastro:', error);
     message.textContent = `Não foi possível salvar o reconhecimento. ${error.message}`;
   }
+});
+
+const dmosBridgeUrl = 'http://127.0.0.1:8765';
+admin$('#dmos-update')?.addEventListener('click', async (event) => {
+  const button = event.currentTarget; const message = admin$('#dmos-message');
+  const show = (text, isError) => { message.style.color = isError ? 'var(--red)' : ''; message.textContent = text; };
+  button.disabled = true;
+  try {
+    show('Procurando o programa "Atualizar DMOS" neste computador...');
+    try { const status = await fetch(`${dmosBridgeUrl}/status`, { cache: 'no-store' }); if (!status.ok) throw new Error('status'); }
+    catch (error) { throw new Error('O programa "Atualizar DMOS" não está aberto neste computador. Abra-o (pasta automacao, veja o COMO-ATUALIZAR.md) e tente de novo.'); }
+    const current = await loadAdminCurrentData();
+    const base = current.data || {};
+    show('Lendo as ideias no DMOS... isso leva alguns segundos.');
+    const response = await fetch(`${dmosBridgeUrl}/atualizar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cadastro: base.cadastro, baseDmos: base.baseDmos, canceladas: base.canceladas, reconhecidas: base.reconhecidas }) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || `O programa respondeu com erro (HTTP ${response.status}).`);
+    const file = new File([JSON.stringify(result)], `DMOS-automatico-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+    const transfer = new DataTransfer(); transfer.items.add(file);
+    const input = admin$('#excel-upload'); input.files = transfer.files;
+    input.dispatchEvent(new Event('change'));
+    show('Dados do DMOS recebidos. Confira o resumo na seção "Upload do Excel" abaixo e clique em Publicar.');
+  } catch (error) { show(error.message, true); }
+  finally { button.disabled = false; }
 });

@@ -1,0 +1,4 @@
+# nada de senha ou sessão aqui: o perfil do navegador fica fora do repositório
+perfil/
+*.local.json
+__pycache__/
