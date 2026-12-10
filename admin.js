@@ -767,6 +767,8 @@ const dmosBridgeUrl = 'http://127.0.0.1:8765';
 admin$('#dmos-update')?.addEventListener('click', async (event) => {
   const button = event.currentTarget; const message = admin$('#dmos-message');
   const show = (text, isError) => { message.style.color = isError ? 'var(--red)' : ''; message.textContent = text; };
+  const idInput = admin$('#dmos-id'); const passwordInput = admin$('#dmos-password');
+  try { if (!idInput.value) idInput.value = localStorage.getItem('dmosUserId') || ''; } catch (error) { /* sem armazenamento */ }
   button.disabled = true;
   try {
     show('Procurando o programa "Atualizar DMOS" neste computador...');
@@ -775,14 +777,17 @@ admin$('#dmos-update')?.addEventListener('click', async (event) => {
     const current = await loadAdminCurrentData();
     const base = current.data || {};
     show('Lendo as ideias no DMOS... isso leva alguns segundos.');
-    const response = await fetch(`${dmosBridgeUrl}/atualizar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cadastro: base.cadastro, baseDmos: base.baseDmos, canceladas: base.canceladas, reconhecidas: base.reconhecidas }) });
+    const response = await fetch(`${dmosBridgeUrl}/atualizar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cadastro: base.cadastro, baseDmos: base.baseDmos, canceladas: base.canceladas, reconhecidas: base.reconhecidas, id: idInput.value.trim(), senha: passwordInput.value }) });
+    passwordInput.value = '';
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || `O programa respondeu com erro (HTTP ${response.status}).`);
+    try { if (idInput.value.trim()) localStorage.setItem('dmosUserId', idInput.value.trim()); } catch (error) { /* só o ID (não é segredo) */ }
+    const notices = Array.isArray(result.avisos) ? result.avisos : []; delete result.avisos;
     const file = new File([JSON.stringify(result)], `DMOS-automatico-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
     const transfer = new DataTransfer(); transfer.items.add(file);
     const input = admin$('#excel-upload'); input.files = transfer.files;
     input.dispatchEvent(new Event('change'));
-    show('Dados do DMOS recebidos. Confira o resumo na seção "Upload do Excel" abaixo e clique em Publicar.');
+    show(`Dados do DMOS recebidos. Confira o resumo na seção "Upload do Excel" abaixo e clique em Publicar.${notices.length ? ` Avisos: ${notices.join(' ')}` : ''}`);
   } catch (error) { show(error.message, true); }
-  finally { button.disabled = false; }
+  finally { passwordInput.value = ''; button.disabled = false; }
 });

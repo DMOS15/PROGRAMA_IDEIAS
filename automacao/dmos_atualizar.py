@@ -41,6 +41,9 @@ ORIGENS = {
     "http://127.0.0.1:8000",
 }
 ORIGENS |= {o.strip().rstrip("/") for o in os.environ.get("DMOS_ORIGENS", "").split(",") if o.strip()}
+CADASTRO_URL = os.environ.get(
+    "SHECARD_URL", "https://raw.githubusercontent.com/DMOS15/treinamentos-colaboradores/main/dados.json"
+)
 CAMPOS = (
     "number,short_description,description,state,opened_by,category,sub_category,"
     "sys_created_on,work_area,sys_updated_on,assigned_to,assignment_group,closed_at,close_notes"
@@ -64,7 +67,81 @@ def data_iso(texto):
     return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else ""
 
 
-def montar_dados(registros, atual):
+
+# ---------------------------------------------------------------- cadastro (SHECard)
+def baixar_shecard():
+    """Lista de colaboradores ativos do portal SHECard (um item por colaborador)."""
+    import urllib.request
+
+    req = urllib.request.Request(CADASTRO_URL, headers={"User-Agent": "dmos-atualizar"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        linhas = json.loads(resp.read().decode("utf-8"))
+    pessoas = {}
+    for linha in linhas:
+        pessoas.setdefault(str(linha.get("IDFIXO")), linha)
+    return list(pessoas.values())
+
+
+def _tokens(nome):
+    return norm(re.sub(r"[^\w\s]", " ", str(nome or ""))).split()
+
+
+def _parecido(a, b):
+    from difflib import SequenceMatcher
+
+    return a == b or SequenceMatcher(None, a, b).ratio() >= 0.85
+
+
+def achar_no_cadastro(pessoa, candidatos):
+    """Liga o nome curto do SHECard ao nome completo do CADASTRO."""
+    tk = _tokens(pessoa.get("COLABORADOR_EXIBICAO"))
+    if not tk:
+        return None
+    nivel1 = [c for c in candidatos if set(tk) <= set(_tokens(c["nome"]))]
+    if not nivel1:  # nome com pequena diferença de grafia: primeiro e último nome parecidos
+        nivel1 = [
+            c for c in candidatos
+            if _tokens(c["nome"]) and _parecido(tk[0], _tokens(c["nome"])[0]) and _parecido(tk[-1], _tokens(c["nome"])[-1])
+        ]
+    if len(nivel1) > 1:
+        area = norm(pessoa.get("AREA"))
+        refinado = [c for c in nivel1 if norm(c.get("area")) == area and norm(c.get("funcao")) == norm(pessoa.get("CARGO"))]
+        if not refinado:
+            refinado = [c for c in nivel1 if norm(c.get("area")) == area]
+        nivel1 = refinado
+    return nivel1[0] if len(nivel1) == 1 else None
+
+
+def montar_cadastro(pessoas, cadastro_atual):
+    """CADASTRO = quem está ativo no SHECard. Mantém nome completo e turno do que já existe."""
+    livres = list(cadastro_atual)
+    novo, avisos, novos = [], [], []
+    for pessoa in pessoas:
+        antigo = achar_no_cadastro(pessoa, livres)
+        if antigo:
+            livres.remove(antigo)
+        base = dict(antigo) if antigo else {"nome": limpar(pessoa.get("COLABORADOR_EXIBICAO")).upper(), "turno": "", "turnoComp": ""}
+        base.update({
+            "status": "ATIVO",
+            "coordenador": limpar(pessoa.get("COORDENADOR")) or base.get("coordenador", ""),
+            "funcao": limpar(pessoa.get("CARGO")) or base.get("funcao", ""),
+            "area": limpar(pessoa.get("AREA")) or base.get("area", ""),
+        })
+        if not antigo:
+            novos.append(base["nome"])
+        novo.append(base)
+    if novos:
+        avisos.append(
+            f"{len(novos)} colaborador(es) novo(s) vindos do SHECard (turno em branco): {', '.join(novos[:5])}"
+            + ("..." if len(novos) > 5 else "")
+            + ". Para ligar as ideias deles, o nome precisa estar igual na BASE DMOS."
+        )
+    if livres:
+        avisos.append(f"{len(livres)} pessoa(s) do CADASTRO anterior não estão mais ativas no SHECard e saíram da lista.")
+    return novo, avisos
+
+
+def montar_dados(registros, atual, pessoas=None):
     """Converte os registros do DMOS no mesmo formato que o upload do Excel gera.
 
     Mantém cadastro, baseDmos e reconhecidas do que já está publicado: essas
@@ -112,14 +189,21 @@ def montar_dados(registros, atual):
             canceladas.append({"numero": numero, "motivo": motivo})
         ideias.append(ideia)
 
+    cadastro, avisos = atual.get("cadastro", []), []
+    if pessoas and len(pessoas) >= 50:
+        cadastro, avisos = montar_cadastro(pessoas, cadastro)
+    else:
+        avisos.append("Não consegui ler o cadastro no SHECard; mantive o CADASTRO que já estava publicado.")
+
     return {
+        "avisos": avisos,
         "metadata": {
             "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
             "version": "1.0.0",
             "updateReason": "Atualização direta do DMOS",
             "updatedBy": "Script DMOS",
         },
-        "cadastro": atual.get("cadastro", []),
+        "cadastro": cadastro,
         "baseDmos": atual.get("baseDmos", []),
         "ideias": ideias,
         "canceladas": canceladas,
@@ -155,6 +239,7 @@ class SessaoDmos:
         self.page = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
 
     def logado(self):
+        # sessão com a janela aberta e usuário identificado no DMOS
         try:
             if not self.page.url.startswith(INSTANCIA):
                 return False
@@ -165,15 +250,33 @@ class SessaoDmos:
     def abrir(self):
         self.page.goto(f"{INSTANCIA}/x/ap4/oe", wait_until="domcontentloaded")
 
-    def garantir_login(self, esperar=300):
-        if not self.page.url.startswith(INSTANCIA):
-            self.abrir()
-        print("Se a janela pedir login do DMOS, entre nela (a senha só você digita).")
-        for _ in range(esperar):
+    def entrar(self, id_usuario, senha=None, espera=45):
+        """Entra no DMOS. Com senha: formulário de ID e senha. Sem senha: SSO da JDE só com o ID
+        (funciona se este navegador já estiver na conta oficial). A senha só existe em memória."""
+        id_usuario = (id_usuario or "").strip()
+        if senha:
+            self.page.goto(f"{INSTANCIA}/login.do", wait_until="domcontentloaded")
+            self.page.fill("#user_name", id_usuario)
+            self.page.fill("#user_password", senha)
+            self.page.click("#sysverb_login")
+        else:
+            self.page.goto(f"{INSTANCIA}/login_locate_sso.do", wait_until="domcontentloaded")
+            self.page.fill("#sso_selector_id", id_usuario)
+            self.page.click("button[type=submit]")
+        for _ in range(espera):
+            self.page.wait_for_timeout(1000)
             if self.logado():
                 return
-            self.page.wait_for_timeout(1000)
-        raise LoginNecessario("Login no DMOS não concluído na janela aberta.")
+        self.page.bring_to_front()
+        if senha:
+            raise LoginNecessario(
+                "O DMOS não aceitou o ID e a senha, ou pediu mais uma etapa (código/aprovação). "
+                "Veja a janela do DMOS, conclua o login nela e clique de novo."
+            )
+        raise LoginNecessario(
+            "O login pelo ID não terminou sozinho (este navegador pode não estar na conta oficial ou o DMOS "
+            "pediu mais uma etapa). Conclua o login na janela do DMOS e clique de novo, ou informe ID e senha."
+        )
 
     def buscar(self):
         if not self.logado():
@@ -181,7 +284,10 @@ class SessaoDmos:
             self.page.wait_for_timeout(4000)
             if not self.logado():
                 self.page.bring_to_front()
-                raise LoginNecessario("Sessão do DMOS expirada. Faça login na janela do DMOS e tente de novo.")
+                raise LoginNecessario(
+                    "Você não está logado no DMOS. Informe seu ID (e a senha, se não estiver na conta oficial) "
+                    "ou entre na janela do DMOS e clique de novo."
+                )
         js = """
         async ({planta, campos}) => {
           const H = {headers: {Accept: 'application/json', 'X-UserToken': window.g_ck}, credentials: 'include'};
@@ -274,10 +380,21 @@ def criar_servidor(fila):
 
 
 def executar(sessao, atual):
-    """Roda uma atualização. Devolve (http, corpo)."""
+    """Roda uma atualização. Devolve (http, corpo). ID/senha, se vierem, são usados e descartados."""
+    id_usuario = atual.pop("id", None)
+    senha = atual.pop("senha", None)
     try:
+        if id_usuario and hasattr(sessao, "entrar") and not sessao.logado():
+            sessao.entrar(id_usuario, senha or None)
         registros = sessao.buscar()
-        dados = montar_dados(registros, atual)
+        avisos = []
+        try:
+            pessoas = baixar_shecard()
+        except Exception as erro:
+            pessoas = None
+            avisos.append(f"SHECard indisponível ({erro}).")
+        dados = montar_dados(registros, atual, pessoas)
+        dados["avisos"] = avisos + dados["avisos"]
         if not dados["ideias"]:
             return 502, {"error": "O DMOS não devolveu nenhuma ideia da planta. Nada foi alterado."}
         return 200, dados
@@ -285,6 +402,8 @@ def executar(sessao, atual):
         return 401, {"error": str(erro), "login": True}
     except Exception as erro:
         return 500, {"error": f"Falha ao ler o DMOS: {erro}"}
+    finally:
+        senha = None  # descarta a senha da memória deste programa
 
 
 def dados_atuais_local():
@@ -315,8 +434,13 @@ def main():
     try:
         if not args.teste:
             sessao.abrir()
-            sessao.garantir_login()
         if args.arquivo:
+            if not args.teste and not sessao.logado():
+                print("Entre no DMOS na janela que abriu (a senha só você digita)...")
+                for _ in range(300):
+                    if sessao.logado():
+                        break
+                    sessao.page.wait_for_timeout(1000)
             codigo, corpo = executar(sessao, dados_atuais_local())
             if codigo != 200:
                 sys.exit(corpo["error"])
