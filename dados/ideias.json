@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "updatedAt": "2026-12-04T23:49:56.376Z",
-    "version": "1.0.16",
+    "updatedAt": "2026-12-18T17:50:28.789Z",
+    "version": "1.0.17",
     "updateReason": "Atualização da base de ideias",
     "updatedBy": "Administração",
-    "recordCount": 640,
+    "recordCount": 644,
     "uploadedBy": "Administração",
-    "sourceFile": "KPIS DASH - PROGRAMA DE IDEIAS (2).xlsx"
+    "sourceFile": "KPIS DASH - PROGRAMA DE IDEIAS.xlsx"
   },
   "cadastro": [
     {
@@ -2549,23 +2549,6 @@
   ],
   "ideias": [
     {
-      "numero": "FB0076323",
-      "descricaoCurta": "Escada dando acesso aos Detectores de Metais",
-      "descricao": "Uma Escada facilitando o acesso aos Detectores de Metais do lado da Fabrima 05",
-      "status": "Cancelado",
-      "enviadoPor": "Isaias Macedo",
-      "categoria": "Pequena mudança local",
-      "subcategoria": "Organisation of work",
-      "criada": "02-08-2024 09:53:28",
-      "areaTrabalho": "04. EMPACOTAMENTO",
-      "atualizado": "17-09-2024 15:40:38",
-      "atribuidoA": "",
-      "grupoAtribuicao": "APROVADORES DE IDEIAS",
-      "fechado": "17-09-2024 15:40:38",
-      "grupo": "OPERAÇÃO",
-      "autor": "Isaias Macedo"
-    },
-    {
       "numero": "FB0076530",
       "descricaoCurta": "Isolamento do Vão da Escada Mesanino PKD",
       "descricao": "Devido ao no leaut dos contêiner foi necessário retirar um móvel que havia debaixo do vão da escada ficando um local aberto possibilitando a passagem por baixo da escada em um ponto onde existe a possibilidade de colisão com o rosto ou cabeça. Devido. a necessidade de isolamento podemos aproveitar essa espaço com um armário um com suporte para um bebedouro, e a guarda de utensílios.",
@@ -3208,7 +3191,7 @@
       "atribuidoA": "Flavia Silveira",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
-      "grupo": "0",
+      "grupo": "Não encontrado",
       "autor": ""
     },
     {
@@ -3380,7 +3363,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Michelle Faria",
-      "motivoCancelamento": "Ligação independente para codificadora de caixas"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0087054",
@@ -3449,7 +3432,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Julho Silva",
-      "motivoCancelamento": "colocar as limpeza t3 cil"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0087246",
@@ -3727,16 +3710,16 @@
       "numero": "FB0088344",
       "descricaoCurta": "Espaço estreito",
       "descricao": "Coletor de variação de peso muito grande, dificultando bastante o ir e vir na linha. A posição dele é bem de frente a pilastra o que atrapalha ainda mais. Solicito diminuir o tamanho dele pelo tamanho padrão das outras fabrimas , pois a linha 03 já é bem pequena o que facilita a colisão em diversas vezes com nosso corpo gerando algumas lesões",
-      "status": "Resolvido",
+      "status": "Fechado",
       "enviadoPor": "Lais Silveira",
       "categoria": "Pequena mudança local",
       "subcategoria": "Safety - Health",
       "criada": "12-11-2024 00:08:07",
       "areaTrabalho": "03. LINHA 03",
-      "atualizado": "30-10-2025 14:27:16",
+      "atualizado": "04-12-2026 16:33:11",
       "atribuidoA": "Michelle Faria",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
-      "fechado": "",
+      "fechado": "04-12-2026 16:33:11",
       "grupo": "OPERAÇÃO",
       "autor": "Lais Silveira"
     },
@@ -3756,7 +3739,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Edvaldo Silva",
-      "motivoCancelamento": "Melhoria no óculos de segurança"
+      "motivoCancelamento": "Reprovado pelo SHE."
     },
     {
       "numero": "FB0088522",
@@ -4301,7 +4284,7 @@
       "fechado": "23-07-2025 07:18:47",
       "grupo": "OPERAÇÃO",
       "autor": "Julho Silva",
-      "motivoCancelamento": "coloca o ponto de almoço automático"
+      "motivoCancelamento": "Iniciativa não prevista para a Planta de Piumhi, conforme orientação do Corporativo."
     },
     {
       "numero": "FB0096825",
@@ -4506,7 +4489,7 @@
       "fechado": "",
       "grupo": "Não encontrado",
       "autor": "",
-      "motivoCancelamento": "instalar botoeira de emergencia na esteira do zero hora"
+      "motivoCancelamento": "Cancelada: é necessário laudo técnico para instalar a botoeira de emergência; foram identificadas restrições da NR-12 que inviabilizam a proposta nas condições atuais."
     },
     {
       "numero": "FB0100516",
@@ -4643,7 +4626,7 @@
       "fechado": "28-05-2026 12:14:27",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Aline Fernandes",
-      "motivoCancelamento": "TREINAMENTO SCRIPT"
+      "motivoCancelamento": "Após contato com D&A, a capacitação em scripts SAP não faz sentido: os scripts só podem ser feitos pelo time de TI Global e não estão liberados no ambiente JDE (cybersecurity); por isso a ideia foi cancelada."
     },
     {
       "numero": "FB0103691",
@@ -4661,7 +4644,7 @@
       "fechado": "23-07-2025 11:18:14",
       "grupo": "OPERAÇÃO",
       "autor": "Fabricio Brant",
-      "motivoCancelamento": "mudar câmara fria de lugar"
+      "motivoCancelamento": "Ideia de alto custo; orientado a submeter como sugestão de projeto."
     },
     {
       "numero": "FB0103726",
@@ -4730,7 +4713,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Pedro Ferreira",
-      "motivoCancelamento": "Peneira vibratória para moega de reprocesso da moagem"
+      "motivoCancelamento": "Ideia cancelada, pois já existe projeto para isso."
     },
     {
       "numero": "FB0104186",
@@ -4816,7 +4799,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Alex Teixeira",
-      "motivoCancelamento": "elevador de canecas 1 e 3 está com vazamento de café"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0104961",
@@ -4913,7 +4896,7 @@
       "subcategoria": "Organisation of work",
       "criada": "24-04-2025 09:08:00",
       "areaTrabalho": "06. ADMINISTRATIVO",
-      "atualizado": "03-07-2026 10:51:29",
+      "atualizado": "30-11-2026 11:04:11",
       "atribuidoA": "Aline Fernandes",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -5038,7 +5021,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Weverton Medeiro",
-      "motivoCancelamento": "criar ponto superior de tomada para o ventilador"
+      "motivoCancelamento": "Ideia cancelada: do ponto de vista da Manufatura, é inviável."
     },
     {
       "numero": "FB0106811",
@@ -5107,7 +5090,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Vitor Xavier",
-      "motivoCancelamento": "Sensor de presença"
+      "motivoCancelamento": "Já existe um sensor na tubulação que impede as aparas de obstruir a máquina."
     },
     {
       "numero": "FB0106988",
@@ -5227,7 +5210,7 @@
       "fechado": "09-10-2025 13:52:56",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Pedro Ferreira",
-      "motivoCancelamento": "Peneira vibratória para moega de reprocesso da moagem"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0107079",
@@ -5245,7 +5228,7 @@
       "fechado": "15-10-2025 08:20:39",
       "grupo": "OPERAÇÃO",
       "autor": "Sara Lobato",
-      "motivoCancelamento": "manômetro de pressão"
+      "motivoCancelamento": "O manômetro da ideia é o do ar comprimido da máquina, não o dos mordentes, que já tem centerline."
     },
     {
       "numero": "FB0107098",
@@ -5263,7 +5246,7 @@
       "fechado": "23-07-2025 11:17:45",
       "grupo": "OPERAÇÃO",
       "autor": "Romilda Cunha",
-      "motivoCancelamento": "Uma das bombas de vácuo , desliga com frequência"
+      "motivoCancelamento": "O alarme da bomba já aparece na IHM da PKD; só não aciona quando o operador o desabilita."
     },
     {
       "numero": "FB0107101",
@@ -5672,7 +5655,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Douglas Destefani",
-      "motivoCancelamento": "Compra de micrômetro."
+      "motivoCancelamento": "Ideia cancelada: não houve prosseguimento na aquisição do micrômetro necessário, inviabilizando a execução e os benefícios esperados."
     },
     {
       "numero": "FB0110684",
@@ -5956,7 +5939,7 @@
       "subcategoria": "Yeld",
       "criada": "18-06-2025 09:41:39",
       "areaTrabalho": "03. MOAGEM",
-      "atualizado": "10-08-2026 14:05:24",
+      "atualizado": "04-12-2026 10:44:57",
       "atribuidoA": "Anderson Santana",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -6574,7 +6557,7 @@
       "fechado": "08-04-2026 16:51:55",
       "grupo": "OPERAÇÃO",
       "autor": "Valdeci Simoes",
-      "motivoCancelamento": "acesso a parte superior dos silos"
+      "motivoCancelamento": "O custo para instalar a escada seria muito elevado, sem gerar retorno significativo, tornando a iniciativa inviável."
     },
     {
       "numero": "FB0114581",
@@ -6722,9 +6705,9 @@
       "subcategoria": "Organisation of work",
       "criada": "17-07-2025 10:35:57",
       "areaTrabalho": "01. CAFÉ CRU",
-      "atualizado": "20-04-2026 17:45:51",
+      "atualizado": "30-11-2026 11:06:17",
       "atribuidoA": "Valeria Yanez",
-      "grupoAtribuicao": "IDEIAS-CAFÉ CRÚ",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Nilton F Costa"
@@ -6813,7 +6796,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Ruth Alves",
-      "motivoCancelamento": "obter algum carrinho ou algo para ajudar virar os tambores de rejeitos na caçamba"
+      "motivoCancelamento": "Já existe ideia aberta com o número FB0107938; cancelada por duplicidade."
     },
     {
       "numero": "FB0115773",
@@ -7018,7 +7001,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Angela Santos",
-      "motivoCancelamento": "na PKD não tem um acessório específico para apertar as aparas ."
+      "motivoCancelamento": "Reprovado pelo SHE: improvisação de ferramenta e sem registro fotográfico."
     },
     {
       "numero": "FB0117028",
@@ -7444,7 +7427,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Thais Souza",
-      "motivoCancelamento": "correias das Raumak e fabrimas"
+      "motivoCancelamento": "Ideia cancelada: após avaliação, identificou-se que o equipamento já possui essa funcionalidade, não sendo necessária a execução da proposta."
     },
     {
       "numero": "FB0119872",
@@ -7955,7 +7938,7 @@
       "fechado": "22-10-2025 10:57:29",
       "grupo": "OPERAÇÃO",
       "autor": "Vitor Xavier",
-      "motivoCancelamento": "Suporte"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0122224",
@@ -8245,7 +8228,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Valeria Yanez",
-      "motivoCancelamento": "Manual com imagens e passos para a inserção da bobina na fabrima"
+      "motivoCancelamento": "Ideia cancelada, pois já existe uma IT (instrução de trabalho) para esta atividade."
     },
     {
       "numero": "FB0124363",
@@ -8416,7 +8399,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Pedro Ferreira",
-      "motivoCancelamento": "Criar instruções para as sirenes das Fabrimas (troca de Silo)"
+      "motivoCancelamento": "Inviável para a Manufatura."
     },
     {
       "numero": "FB0125746",
@@ -9046,7 +9029,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Moises Costa",
-      "motivoCancelamento": "Sistema de segurança rosca película"
+      "motivoCancelamento": "Parecer do SHE: a ideia deveria ser cancelada (verificar com a engenharia)."
     },
     {
       "numero": "FB0128544",
@@ -9540,7 +9523,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Ruth Fonseca",
-      "motivoCancelamento": "ter um suporte com uma placa informando qual café está moendo nos moinhos que tem as moegas."
+      "motivoCancelamento": "Qualidade não aprovou: seria preciso estar sempre atento e mudando a informação; se ela não for alterada (esquecimento do operador), pode-se reprocessar café que não poderia, por causa do blend que está sendo moído."
     },
     {
       "numero": "FB0131371",
@@ -9711,7 +9694,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Relton Moraes",
-      "motivoCancelamento": "Inclusão de atividade no CIL"
+      "motivoCancelamento": "Ideia duplicada com a ideia FB0130456, que já foi realizada."
     },
     {
       "numero": "FB0132035",
@@ -10239,7 +10222,7 @@
       "fechado": "17-03-2026 15:37:41",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Arthur Silva",
-      "motivoCancelamento": "fazer um claviculário de segurança com as chaves das escadas marinheiro no alarme de incêndio"
+      "motivoCancelamento": "Reprovado pelo SHE: o claviculário não pode dar acesso livre às chaves. Abrir nova ideia com sistema de rompimento."
     },
     {
       "numero": "FB0138260",
@@ -10393,7 +10376,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Alex Teixeira",
-      "motivoCancelamento": "facilita o acesso aos bojos sem a necessidade de PT"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0140119",
@@ -10615,7 +10598,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Ana Pereira",
-      "motivoCancelamento": "Solicitação de isenção da taxa de lixo junto à prefeitura, considerando que a empresa realiza descarte de resíduos por empresa especializada."
+      "motivoCancelamento": "Ideia cancelada: está sendo realizada pelo setor de sustentabilidade."
     },
     {
       "numero": "FB0143318",
@@ -10672,15 +10655,15 @@
       "numero": "FB0143722",
       "descricaoCurta": "pontos para ancoragem ( distribuidores 1-2e3 )",
       "descricao": "Ao realizar limpeza , tem uma dificuldade para fazer a ancoragem do talabarte , utilizando pontos não apropriados, usando um ferro q prende os distribuidores, podendo vir a danificar , sendo que os bojos dos distribuidores, são acima das grades de proteções, a ideia seria colocar alças ou barras de ferro onde fica seguro e acessível para fazer essa ancoragem She irá realizar o orçamento com estimativa de R$20.000",
-      "status": "Em andamento",
+      "status": "Resolvido",
       "enviadoPor": "Angela Santos",
       "categoria": "Pequena mudança local",
       "subcategoria": "Safety - Health",
       "criada": "30-03-2026 11:28:47",
       "areaTrabalho": "10. DISTRIBUIDORES",
-      "atualizado": "08-05-2026 10:45:15",
+      "atualizado": "04-12-2026 10:27:51",
       "atribuidoA": "Guilherme dos Reis Oliveira",
-      "grupoAtribuicao": "IDEIAS-PROCESSOS",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Angela Santos"
@@ -10825,13 +10808,13 @@
       "numero": "FB0145185",
       "descricaoCurta": "adicionar uma ferramenta para medir a quantidade da cola",
       "descricao": "Adicionar uma ferramenta que facilita a medição da quantidade da cola. Pode ser um pouco maior ou até as marcas necessárias da quantidade de cola. A foto do desenho é ilustrativa não tenho o tamanho exato. Quando um lado encostar na cola o outro vai mostrar a quantidade",
-      "status": "RESOLVIDO",
+      "status": "Resolvido",
       "enviadoPor": "Ilbert Caetano",
       "categoria": "Pequena mudança local",
       "subcategoria": "Processo",
       "criada": "11-04-2026 10:38:28",
       "areaTrabalho": "04. EMPACOTAMENTO",
-      "atualizado": "20-04-2026 18:10:02",
+      "atualizado": "04-12-2026 10:28:01",
       "atribuidoA": "Valeria Yanez",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -10990,7 +10973,7 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Luiz H Silva",
-      "motivoCancelamento": "colocar uma tomada nesse local"
+      "motivoCancelamento": "Foi feita uma mudança no layout e conversado com o pessoal; não é mais preciso adicionar essa tomada. Ideia cancelada."
     },
     {
       "numero": "FB0147934",
@@ -11200,13 +11183,13 @@
       "numero": "FB0151505",
       "descricaoCurta": "emenda perfeita",
       "descricao": "criar um suporte movel no suporte que segura a bobina para realizar a emenda da bobina assim evitando o desperdicio de embalagem",
-      "status": "RESOLVIDO",
+      "status": "Resolvido",
       "enviadoPor": "Alex Barbara",
       "categoria": "Pequena mudança local",
       "subcategoria": "Product",
       "criada": "23-05-2026 10:51:46",
       "areaTrabalho": "04. EMPACOTAMENTO",
-      "atualizado": "03-07-2026 11:13:58",
+      "atualizado": "04-12-2026 10:30:19",
       "atribuidoA": "",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -11297,6 +11280,23 @@
       "fechado": "",
       "grupo": "OPERAÇÃO",
       "autor": "Pedro Sampaio"
+    },
+    {
+      "numero": "FB0152241",
+      "descricaoCurta": "Implantação de aplicativo/sistema de reservas de materiais para o almoxarifado",
+      "descricao": "Minha sugestão é a implantação de um aplicativo ou sistema interno de reservas de materiais para o almoxarifado, em um formato semelhante a aplicativos de compras. A ideia é que os colaboradores tenham acesso aos materiais disponíveis, podendo visualizar descrição dos itens, quantidade em estoque e valor unitário. Pelo próprio sistema, seria possível realizar a solicitação dos materiais, acompanhar o status da separação e receber uma notificação quando o pedido estiver pronto para retirada. O objetivo é tornar o processo mais organizado, prático e eficiente tanto para os colaboradores quanto para a equipe do almoxarifado.",
+      "status": "Em andamento",
+      "enviadoPor": "Ana Pereira",
+      "categoria": "Pequena mudança local",
+      "subcategoria": "New software",
+      "criada": "28-05-2026 08:59:57",
+      "areaTrabalho": "01. JDE CAFES DO BRASIL UNIDADE PIUMHI",
+      "atualizado": "04-12-2026 10:50:26",
+      "atribuidoA": "",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
+      "fechado": "",
+      "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
+      "autor": "Ana Pereira"
     },
     {
       "numero": "FB0152268",
@@ -11637,7 +11637,7 @@
       "fechado": "21-09-2026 07:20:59",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Igor Sousa",
-      "motivoCancelamento": "Substituição dos sensores magnéticos das portas por modelos com LED de indicação visual, facilitando a identificação de portas abertas, mal fechadas ou sensores"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0154917",
@@ -11791,7 +11791,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Weverton Rodrigues",
-      "motivoCancelamento": "Mudança de extintor"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0156112",
@@ -11950,13 +11950,13 @@
       "numero": "FB0157271",
       "descricaoCurta": "Fazer um puxador, para facilitar na troca do balde de rejeito do detector de metal",
       "descricao": "Fazer um puxador, para facilitar na troca do balde de rejeito do detector de metal",
-      "status": "Em andamento",
+      "status": "Resolvido",
       "enviadoPor": "Karina Silva",
       "categoria": "Pequena mudança local",
       "subcategoria": "Safety - Health",
       "criada": "01-07-2026 20:37:36",
       "areaTrabalho": "01. LINHA 01",
-      "atualizado": "06-11-2026 21:26:52",
+      "atualizado": "07-12-2026 10:55:11",
       "atribuidoA": "Ana Martins",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -12829,7 +12829,7 @@
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Weverton Rodrigues",
-      "motivoCancelamento": "FAIXA DE PEDESTRES - LOGÍSTICA"
+      "motivoCancelamento": ""
     },
     {
       "numero": "FB0167262",
@@ -13260,13 +13260,13 @@
       "numero": "FB0173788",
       "descricaoCurta": "Separação de madeira no refeitório",
       "descricao": "Identificamos diversos momentos como: Sobremesa picolé (palito), mexedor de café, onde não existe um local adequado para deixar a madeira, sendo destinada a lixeira preta. Caso seja reciclável, gostaria de entender a possibilidade de incluir a lixeirinha para madeira, sendo assim, possível recolher e destinar corretamente.",
-      "status": "Rascunho",
+      "status": "Em andamento",
       "enviadoPor": "Weverton Rodrigues",
       "categoria": "Pequena mudança local",
-      "subcategoria": "",
+      "subcategoria": "Environment",
       "criada": "27-10-2026 12:07:15",
       "areaTrabalho": "09.10 Escritórios administrativos",
-      "atualizado": "27-10-2026 12:07:15",
+      "atualizado": "30-11-2026 13:39:08",
       "atribuidoA": "",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -13345,13 +13345,13 @@
       "numero": "FB0176037",
       "descricaoCurta": "Novo sensor em nova posição para saída de aparas",
       "descricao": "Hoje, o sensor de aparas está dentro da máquina e quando ele atua ele já gera parada não-planejada. Queremos que o sensor leia o tambor - que está externo a máquina - e já sinalize pro operador no Andon (farol), que terá tempo suficiente para caminhar até o balde e trocá-lo não gerando parada de máquina Necessário: 1. orçamento de cabo para aquele ponto (com Eletromarzinho e Igor está ciente, pode ajudar a explicar pra Eletromarzinho) 2. sensor que pode ser o antigo da caçama de películas do torrador (Igor verificar se está no almoxarifado) 3. Fixação e conexão com o Andon - Igor Importante que essa ideia seja conduzida juntamente com a FB0175472, que facilita a troca do tambor também.",
-      "status": "RESOLVIDO",
+      "status": "Resolvido",
       "enviadoPor": "Giovanna Biffaratte",
       "categoria": "Pequena mudança local",
       "subcategoria": "Cost (GE, rework)",
       "criada": "10-11-2026 10:52:37",
       "areaTrabalho": "01. LINHA 01",
-      "atualizado": "30-11-2026 10:21:59",
+      "atualizado": "04-12-2026 10:32:55",
       "atribuidoA": "Igor Sousa",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
@@ -13453,142 +13453,210 @@
       "subcategoria": "Cost (GE, rework)",
       "criada": "30-11-2026 06:52:17",
       "areaTrabalho": "02. LINHA 02",
-      "atualizado": "30-11-2026 06:52:30",
+      "atualizado": "30-11-2026 11:22:21",
       "atribuidoA": "",
       "grupoAtribuicao": "APROVADORES DE IDEIAS",
       "fechado": "",
       "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
       "autor": "Arthur Silva"
+    },
+    {
+      "numero": "FB0179096",
+      "descricaoCurta": "MODELO DE AUTOMAÇÃO POWER AUTOMATE",
+      "descricao": "Criar um modelo de fluxo padrão de organização das informações enviadas por e-mail para que possam ser aproveitadas na automação do power automate. É uma mudança simples que pode ser realizada por todos os setores caso achem necessário, que facilita muito na integração dos novos colaboradores IT users. Uma vez que a automação padroniza os conteúdos e cria tarefas com eles.",
+      "status": "Em andamento",
+      "enviadoPor": "Weverton Rodrigues",
+      "categoria": "Pequena mudança local",
+      "subcategoria": "Organisation of work",
+      "criada": "30-11-2026 12:00:35",
+      "areaTrabalho": "09.10 Escritórios administrativos",
+      "atualizado": "30-11-2026 13:42:04",
+      "atribuidoA": "",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
+      "fechado": "",
+      "grupo": "ADM/TÉCNICO/ASSISTENTE/ESTAG.",
+      "autor": "Weverton Rodrigues"
+    },
+    {
+      "numero": "FB0179334",
+      "descricaoCurta": "Informações de torra e receita dos torrador",
+      "descricao": "Implementar informação do número da torra e qual receita está na câmera dos torradores, sem precisar que operador coloque o mouse em cima da câmara para saber essas informações, atualmente isso só está implementado no login da engenharia e manutenção.",
+      "status": "Resolvido",
+      "enviadoPor": "Rafael Santos",
+      "categoria": "Pequena mudança local",
+      "subcategoria": "Processo",
+      "criada": "01-12-2026 14:44:19",
+      "areaTrabalho": "01. TORRADORES",
+      "atualizado": "07-12-2026 10:53:51",
+      "atribuidoA": "",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
+      "fechado": "",
+      "grupo": "OPERAÇÃO",
+      "autor": "Rafael Santos"
+    },
+    {
+      "numero": "FB0179581",
+      "descricaoCurta": "suporte de utensílios com vassoura,pá e varre mesa",
+      "descricao": "Suporte de utensílios para manter local limpo e organizado",
+      "status": "Rascunho",
+      "enviadoPor": "Fabricio Brant",
+      "categoria": "Pequena mudança local",
+      "subcategoria": "",
+      "criada": "03-12-2026 04:23:26",
+      "areaTrabalho": "01. LINHA 01",
+      "atualizado": "03-12-2026 04:23:26",
+      "atribuidoA": "",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
+      "fechado": "",
+      "grupo": "OPERAÇÃO",
+      "autor": "Fabricio Brant"
+    },
+    {
+      "numero": "FB0179633",
+      "descricaoCurta": "Quanho Proporcional de YIELD no torrador 02",
+      "descricao": "Proposta de melhoria – Torrador 02 Atualmente, o Torrador 01 possui um sistema de gaveta que abre durante a sucção do café, com o exaustor em 60 Hz. Ao finalizar o recebimento, a gaveta fecha e o exaustor reduz para 45 Hz, interrompendo a circulação de ar no silo e permitindo uma pesagem mais eficiente, com média de 260 kg. Já o Torrador 02 não possui esse sistema de gaveta. Mesmo reduzindo o exaustor para 45 Hz, o café continua circulando dentro do silo, fazendo com que a pesagem fique em média 258 kg. Ao desligar totalmente o exaustor, são recuperados aproximadamente 2,8 kg que permaneciam circulando. Sugestão: implementar no Torrador 02 o mesmo sistema de gaveta do Torrador 01, eliminando a circulação de ar durante a pesagem e buscando melhorar o aproveitamento da carga, com potencial de atingir aproximadamente 260,8 kg por ciclo.",
+      "status": "Rascunho",
+      "enviadoPor": "Edvaldo Silva",
+      "categoria": "Grande mudança local",
+      "subcategoria": "Yeld",
+      "criada": "03-12-2026 13:20:34",
+      "areaTrabalho": "01. TORRADORES",
+      "atualizado": "03-12-2026 13:46:23",
+      "atribuidoA": "",
+      "grupoAtribuicao": "APROVADORES DE IDEIAS",
+      "fechado": "",
+      "grupo": "OPERAÇÃO",
+      "autor": "Edvaldo Silva"
     }
   ],
   "canceladas": [
     {
       "numero": "FB0096684",
-      "motivo": "coloca o ponto de almoço automático"
+      "motivo": "Iniciativa não prevista para a Planta de Piumhi, conforme orientação do Corporativo."
     },
     {
       "numero": "FB0103691",
-      "motivo": "mudar câmara fria de lugar"
+      "motivo": "Ideia de alto custo; orientado a submeter como sugestão de projeto."
     },
     {
       "numero": "FB0104140",
-      "motivo": "Peneira vibratória para moega de reprocesso da moagem"
+      "motivo": "Ideia cancelada, pois já existe projeto para isso."
     },
     {
       "numero": "FB0106437",
-      "motivo": "criar ponto superior de tomada para o ventilador"
+      "motivo": "Ideia cancelada: do ponto de vista da Manufatura, é inviável."
     },
     {
       "numero": "FB0106984",
-      "motivo": "Sensor de presença"
+      "motivo": "Já existe um sensor na tubulação que impede as aparas de obstruir a máquina."
     },
     {
       "numero": "FB0107019",
-      "motivo": "Peneira vibratória para moega de reprocesso da moagem"
+      "motivo": ""
     },
     {
       "numero": "FB0107098",
-      "motivo": "Uma das bombas de vácuo , desliga com frequência"
+      "motivo": "O alarme da bomba já aparece na IHM da PKD; só não aciona quando o operador o desabilita."
     },
     {
       "numero": "FB0115697",
-      "motivo": "obter algum carrinho ou algo para ajudar virar os tambores de rejeitos na caçamba"
+      "motivo": "Já existe ideia aberta com o número FB0107938; cancelada por duplicidade."
     },
     {
       "numero": "FB0116922",
-      "motivo": "na PKD não tem um acessório específico para apertar as aparas ."
+      "motivo": "Reprovado pelo SHE: improvisação de ferramenta e sem registro fotográfico."
     },
     {
       "numero": "FB0107079",
-      "motivo": "manômetro de pressão"
+      "motivo": "O manômetro da ideia é o do ar comprimido da máquina, não o dos mordentes, que já tem centerline."
     },
     {
       "numero": "FB0122221",
-      "motivo": "Suporte"
+      "motivo": ""
     },
     {
       "numero": "FB0131366",
-      "motivo": "ter um suporte com uma placa informando qual café está moendo nos moinhos que tem as moegas."
+      "motivo": "Qualidade não aprovou: seria preciso estar sempre atento e mudando a informação; se ela não for alterada (esquecimento do operador), pode-se reprocessar café que não poderia, por causa do blend que está sendo moído."
     },
     {
       "numero": "FB0100188",
-      "motivo": "instalar botoeira de emergencia na esteira do zero hora"
+      "motivo": "Cancelada: é necessário laudo técnico para instalar a botoeira de emergência; foram identificadas restrições da NR-12 que inviabilizam a proposta nas condições atuais."
     },
     {
       "numero": "FB0110676",
-      "motivo": "Compra de micrômetro."
+      "motivo": "Ideia cancelada: não houve prosseguimento na aquisição do micrômetro necessário, inviabilizando a execução e os benefícios esperados."
     },
     {
       "numero": "FB0119798",
-      "motivo": "correias das Raumak e fabrimas"
+      "motivo": "Ideia cancelada: após avaliação, identificou-se que o equipamento já possui essa funcionalidade, não sendo necessária a execução da proposta."
     },
     {
       "numero": "FB0104724",
-      "motivo": "elevador de canecas 1 e 3 está com vazamento de café"
+      "motivo": ""
     },
     {
       "numero": "FB0138051",
-      "motivo": "fazer um claviculário de segurança com as chaves das escadas marinheiro no alarme de incêndio"
+      "motivo": "Reprovado pelo SHE: o claviculário não pode dar acesso livre às chaves. Abrir nova ideia com sistema de rompimento."
     },
     {
       "numero": "FB0128543",
-      "motivo": "Sistema de segurança rosca película"
+      "motivo": "Parecer do SHE: a ideia deveria ser cancelada (verificar com a engenharia)."
     },
     {
       "numero": "FB0114559",
-      "motivo": "acesso a parte superior dos silos"
+      "motivo": "O custo para instalar a escada seria muito elevado, sem gerar retorno significativo, tornando a iniciativa inviável."
     },
     {
       "numero": "FB0143304",
-      "motivo": "Solicitação de isenção da taxa de lixo junto à prefeitura, considerando que a empresa realiza descarte de resíduos por empresa especializada."
+      "motivo": "Ideia cancelada: está sendo realizada pelo setor de sustentabilidade."
     },
     {
       "numero": "FB0088501",
-      "motivo": "Melhoria no óculos de segurança"
+      "motivo": "Reprovado pelo SHE."
     },
     {
       "numero": "FB0132034",
-      "motivo": "Inclusão de atividade no CIL"
+      "motivo": "Ideia duplicada com a ideia FB0130456, que já foi realizada."
     },
     {
       "numero": "FB0102939",
-      "motivo": "TREINAMENTO SCRIPT"
+      "motivo": "Após contato com D&A, a capacitação em scripts SAP não faz sentido: os scripts só podem ser feitos pelo time de TI Global e não estão liberados no ambiente JDE (cybersecurity); por isso a ideia foi cancelada."
     },
     {
       "numero": "FB0139843",
-      "motivo": "facilita o acesso aos bojos sem a necessidade de PT"
+      "motivo": ""
     },
     {
       "numero": "FB0125662",
-      "motivo": "Criar instruções para as sirenes das Fabrimas (troca de Silo)"
+      "motivo": "Inviável para a Manufatura."
     },
     {
       "numero": "FB0124354",
-      "motivo": "Manual com imagens e passos para a inserção da bobina na fabrima"
+      "motivo": "Ideia cancelada, pois já existe uma IT (instrução de trabalho) para esta atividade."
     },
     {
       "numero": "FB0147886",
-      "motivo": "colocar uma tomada nesse local"
+      "motivo": "Foi feita uma mudança no layout e conversado com o pessoal; não é mais preciso adicionar essa tomada. Ideia cancelada."
     },
     {
       "numero": "FB0154914",
-      "motivo": "Substituição dos sensores magnéticos das portas por modelos com LED de indicação visual, facilitando a identificação de portas abertas, mal fechadas ou sensores"
+      "motivo": ""
     },
     {
       "numero": "FB0086839",
-      "motivo": "Ligação independente para codificadora de caixas"
+      "motivo": ""
     },
     {
       "numero": "FB0087245",
-      "motivo": "colocar as limpeza t3 cil"
+      "motivo": ""
     },
     {
       "numero": "FB0166449",
-      "motivo": "FAIXA DE PEDESTRES - LOGÍSTICA"
+      "motivo": ""
     },
     {
       "numero": "FB0155992",
-      "motivo": "Mudança de extintor"
+      "motivo": ""
     }
   ],
   "reconhecidas": {
@@ -13596,6 +13664,15 @@
     "semestre": []
   },
   "historicoAtualizacoes": [
+    {
+      "timestamp": "2026-12-18T17:50:28.789Z",
+      "file": "KPIS DASH - PROGRAMA DE IDEIAS.xlsx",
+      "reason": "Atualização da base de ideias",
+      "responsible": "Administração",
+      "ideas": 644,
+      "collaborators": 143,
+      "areas": 18
+    },
     {
       "timestamp": "2026-12-04T23:49:56.376Z",
       "file": "KPIS DASH - PROGRAMA DE IDEIAS (2).xlsx",
